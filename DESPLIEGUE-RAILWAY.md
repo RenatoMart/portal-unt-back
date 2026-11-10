@@ -51,6 +51,12 @@ VITE_PANEL_ORIGINS=https://<dominio-de-railway>
 Y en GitHub → Settings → Secrets and variables → Actions → **Variables** del repo del sitio:
 `API_URL=https://<dominio-de-railway>` y `ESCUELA_SLUG=informatica` (para el respaldo automático).
 
+## Suspender el servicio cuando no hay visitas (opcional)
+Servicio → **Settings → Deploy → Serverless** (activar). Railway lo duerme tras ~10 minutos sin tráfico de
+salida y lo despierta con la siguiente visita (la primera tarda unos segundos; el sitio muestra su respaldo mientras).
+Requiere `DB_MIN_CONNS=0` (valor por defecto): con conexiones abiertas a la base el servicio nunca duerme.
+Un panel abierto en un navegador mantiene el servicio despierto (conexión en tiempo real).
+
 ## Notas
 - **Una sola instancia.** La caché, los límites de intentos y el tiempo real viven en memoria: no subir réplicas.
 - **Respaldos.** La base está en Neon (activar sus copias); el volumen `/data` conviene respaldarlo desde Railway.
