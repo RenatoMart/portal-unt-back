@@ -23,3 +23,9 @@ Aplicar en TODO código nuevo (backend y frontend). Origen: auditoría pedida po
 ## Convenciones del panel
 - Paleta del sitio únicamente (primary #12377B, gold #E6AD09, gold-deep #C49308, gold-bright #FDF107, ink #1E1A17, graphite #373435, success #0C8F3D, danger #D82610, blanco y grises Tailwind); títulos Roboto Slab, texto Arial.
 - Superadmin: entra a su propia **Consola** (`/consola`, `ConsolaLayout`) con todas las escuelas por facultad y las cuentas; desde ahí «entra» a una escuela (panel normal + barra «Superadmin · Volver a la consola»).
+
+## Despliegue (Railway)
+- Guía: `DESPLIEGUE-RAILWAY.md`. `railway.json` usa el `Dockerfile`; healthcheck en `/health`; volumen en `/data`.
+- `docker-entrypoint.sh` arranca como root solo para dar permisos al volumen y baja a `app` con `su-exec`.
+- `seed/uploads/` son copias de los archivos iniciales (nombre = id en la tabla `media`); al arrancar se reponen los que falten (`UPLOADS_SEED_DIR`).
+- Consultas de contacto: los cambios de estado van siempre por `contacto.CambiarEstado` (transiciones atómicas); el panel repite el mismo mapa en `panel/src/pages/Consultas.tsx`.

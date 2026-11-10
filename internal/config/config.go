@@ -23,6 +23,8 @@ type Config struct {
 	AdminPassword string
 	SeedFile      string
 	SeedOnStart   bool
+	// Carpeta con copias de los archivos subidos que acompañan a la imagen; al arrancar se reponen los que falten.
+	UploadsIniciales string
 
 	// Seguridad
 	CookieSecure   bool          // la cookie de sesión solo viaja por HTTPS (en http://localhost los navegadores lo permiten)
@@ -38,20 +40,21 @@ var identificador = regexp.MustCompile(`^[a-z_][a-z0-9_]*$`)
 func Load() (Config, error) {
 	cargarDotEnv(".env")
 	c := Config{
-		Port:           env("PORT", "8080"),
-		DatabaseURL:    os.Getenv("DATABASE_URL"),
-		DBSchema:       env("DB_SCHEMA", "portal"),
-		JWTSecret:      os.Getenv("JWT_SECRET"),
-		UploadDir:      env("UPLOAD_DIR", "./data/uploads"),
-		AdminEmail:     os.Getenv("ADMIN_EMAIL"),
-		AdminPassword:  os.Getenv("ADMIN_PASSWORD"),
-		SeedFile:       env("SEED_FILE", "./seed/informatica.json"),
-		SeedOnStart:    env("SEED_ON_START", "true") == "true",
-		CookieSecure:   env("COOKIE_SECURE", "true") != "false",
-		ConfiarProxy:   env("TRUST_PROXY", "false") == "true",
-		HSTS:           env("HSTS", "false") == "true",
-		SesionInactiva: minutos(env("SESSION_IDLE_MINUTES", "30")),
-		SesionMaxima:   minutos(env("SESSION_MAX_MINUTES", "720")),
+		Port:             env("PORT", "8080"),
+		DatabaseURL:      os.Getenv("DATABASE_URL"),
+		DBSchema:         env("DB_SCHEMA", "portal"),
+		JWTSecret:        os.Getenv("JWT_SECRET"),
+		UploadDir:        env("UPLOAD_DIR", "./data/uploads"),
+		AdminEmail:       os.Getenv("ADMIN_EMAIL"),
+		AdminPassword:    os.Getenv("ADMIN_PASSWORD"),
+		SeedFile:         env("SEED_FILE", "./seed/informatica.json"),
+		SeedOnStart:      env("SEED_ON_START", "true") == "true",
+		UploadsIniciales: env("UPLOADS_SEED_DIR", "./seed/uploads"),
+		CookieSecure:     env("COOKIE_SECURE", "true") != "false",
+		ConfiarProxy:     env("TRUST_PROXY", "false") == "true",
+		HSTS:             env("HSTS", "false") == "true",
+		SesionInactiva:   minutos(env("SESSION_IDLE_MINUTES", "30")),
+		SesionMaxima:     minutos(env("SESSION_MAX_MINUTES", "720")),
 	}
 	for _, o := range strings.Split(env("SITE_ORIGINS", "http://localhost:5173"), ",") {
 		if o = strings.TrimSpace(o); o != "" {

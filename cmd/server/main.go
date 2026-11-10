@@ -83,6 +83,14 @@ func run() error {
 	contentSvc.OnChange = builder.Invalidar
 	authStore := &auth.Store{DB: pool}
 
+	// Disco nuevo (p. ej. un volumen recién creado en el hosting) con una base que ya tiene archivos registrados:
+	// se reponen las copias que viajan con la imagen. Nunca pisa un archivo existente.
+	if n, err := restaurarSubidas(cfg.UploadsIniciales, cfg.UploadDir); err != nil {
+		log.Printf("no se pudieron reponer los archivos iniciales: %v", err)
+	} else if n > 0 {
+		log.Printf("archivos iniciales repuestos en %s: %d", cfg.UploadDir, n)
+	}
+
 	if cfg.SeedOnStart {
 		if _, err := os.Stat(cfg.SeedFile); err == nil {
 			err := seed.Run(ctx, seed.Deps{DB: pool, Content: contentSvc, Media: mediaStore, Docentes: docStore, Plan: planStore}, cfg.SeedFile)
@@ -146,4 +154,49 @@ func run() error {
 		return srv.Shutdown(shutdown)
 	}
 	return nil
+}
+
+// restaurarSubidas copia a `destino` los archivos de `origen` que falten (solo archivos normales, sin subcarpetas).
+func restaurarSubidas(origen, destino string) (int, error) {
+	if origen == "" {
+		return 0, nil
+	}
+	entradas, err := os.ReadDir(origen)
+	if errors.Is(err, os.ErrNotExist) {
+		return 0, nil
+	}
+	if err != nil {
+		return 0, err
+	}
+	if err := os.MkdirAll(destino, 0o750); err != nil {
+		return 0, err
+	}
+	raizO, err := os.OpenRoot(origen)
+	if err != nil {
+		return 0, err
+	}
+	defer raizO.Close()
+	raizD, err := os.OpenRoot(destino)
+	if err != nil {
+		return 0, err
+	}
+	defer raizD.Close()
+	n := 0
+	for _, e := range entradas {
+		if !e.Type().IsRegular() {
+			continue
+		}
+		if _, err := raizD.Stat(e.Name()); err == nil {
+			continue // ya está: no se toca
+		}
+		datos, err := raizO.ReadFile(e.Name())
+		if err != nil {
+			return n, err
+		}
+		if err := raizD.WriteFile(e.Name(), datos, 0o600); err != nil {
+			return n, err
+		}
+		n++
+	}
+	return n, nil
 }
