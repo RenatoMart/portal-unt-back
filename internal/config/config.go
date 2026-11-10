@@ -16,6 +16,7 @@ type Config struct {
 	Port          string
 	DatabaseURL   string
 	DBSchema      string
+	DBMinConns    int32 // conexiones que se mantienen abiertas sin visitas (0 = el servicio puede dormir)
 	JWTSecret     string
 	UploadDir     string
 	CORSOrigins   []string
@@ -81,6 +82,14 @@ func Load() (Config, error) {
 		return c, fmt.Errorf("DB_SCHEMA inválido: %q", c.DBSchema)
 	}
 	return c, nil
+}
+
+func entero32(v string) int32 {
+	n, err := strconv.ParseInt(v, 10, 32)
+	if err != nil || n < 0 || n > 10 {
+		return 0
+	}
+	return int32(n)
 }
 
 func minutos(v string) time.Duration {

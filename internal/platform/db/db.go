@@ -14,14 +14,17 @@ import (
 
 // Connect abre el pool y fija el esquema propio del portal (search_path por
 // conexión: funciona también detrás de PgBouncer/Neon pooler).
-func Connect(ctx context.Context, url, schema string) (*pgxpool.Pool, error) {
+// minConns es cuántas conexiones se mantienen abiertas aunque no haya visitas: con 0 el servicio queda
+// realmente en reposo (el hosting puede suspenderlo y Neon apagar el cómputo); con 2 o más responde
+// algo más rápido tras una pausa, a costa de no dormir nunca.
+func Connect(ctx context.Context, url, schema string, minConns int32) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(url)
 	if err != nil {
 		return nil, fmt.Errorf("DATABASE_URL inválida: %w", err)
 	}
 	ident := pgx.Identifier{schema}.Sanitize()
 	cfg.MaxConns = 10
-	cfg.MinConns = 2
+	cfg.MinConns = max(minConns, 0)
 	// Una conexión muerta (Neon suspendió el cómputo) debe detectarse en segundos, no en minutos.
 	cfg.ConnConfig.ConnectTimeout = 10 * time.Second
 	cfg.ConnConfig.DialFunc = (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 15 * time.Second}).DialContext
