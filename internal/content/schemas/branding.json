@@ -1,0 +1,75 @@
+{
+ "type": "object",
+ "title": "Imágenes y marca",
+ "properties": {
+  "logos": {
+   "type": "object",
+   "title": "Logos",
+   "properties": {
+    "universidad": {
+     "type": "string",
+     "title": "Logo de la universidad",
+     "x-ui": "media"
+    },
+    "escuela": {
+     "type": "string",
+     "title": "Logo de la escuela",
+     "x-ui": "media"
+    },
+    "bolsaTrabajo": {
+     "type": "string",
+     "title": "Bolsa de trabajo",
+     "x-ui": "media"
+    },
+    "libroReclamaciones": {
+     "type": "string",
+     "title": "Libro de reclamaciones",
+     "x-ui": "media"
+    }
+   }
+  },
+  "heroImages": {
+   "type": "array",
+   "title": "Imágenes de la portada",
+   "items": {
+    "type": "object",
+    "title": "Imagen",
+    "properties": {
+     "src": {
+      "type": "string",
+      "title": "Imagen",
+      "x-ui": "media"
+     },
+     "position": {
+      "type": "string",
+      "title": "Encuadre (CSS object-position)"
+     }
+    },
+    "required": [
+     "src"
+    ]
+   }
+  },
+  "alt": {
+   "type": "object",
+   "title": "Textos alternativos",
+   "properties": {
+    "universidad": {
+     "type": "string",
+     "title": "Universidad"
+    },
+    "escuela": {
+     "type": "string",
+     "title": "Escuela"
+    },
+    "bolsaTrabajo": {
+     "type": "string",
+     "title": "Bolsa de trabajo"
+    }
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Logos, imágenes de la portada y textos alternativos.",
+ "x-orden": 2
+}

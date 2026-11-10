@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "title": "Personal administrativo",
+ "description": "Equipo técnico y administrativo que da soporte a la escuela.",
+ "x-orden": 17,
+ "properties": {
+  "items": {
+   "type": "array",
+   "title": "Personal",
+   "items": {
+    "type": "object",
+    "title": "Persona",
+    "properties": {
+     "nombre": {
+      "type": "string",
+      "title": "Nombre completo (con grado, p. ej. Ing. Juan Pérez)"
+     },
+     "cargo": {
+      "type": "string",
+      "title": "Cargo (p. ej. Técnico administrativo)"
+     },
+     "area": {
+      "type": "string",
+      "title": "Área o dependencia (p. ej. Secretaría de Escuela)"
+     },
+     "foto": {
+      "type": "string",
+      "title": "Foto (opcional)",
+      "x-ui": "media"
+     },
+     "fotoPosicion": {
+      "type": "string",
+      "title": "Encuadre de la foto (p. ej. 50% 20%)"
+     }
+    },
+    "required": [
+     "nombre"
+    ]
+   }
+  }
+ }
+}

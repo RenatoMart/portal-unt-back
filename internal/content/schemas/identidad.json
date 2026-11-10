@@ -1,0 +1,152 @@
+{
+ "type": "object",
+ "title": "Identidad",
+ "properties": {
+  "mision": {
+   "type": "string",
+   "title": "Misión de la escuela",
+   "x-ui": "textarea"
+  },
+  "vision": {
+   "type": "string",
+   "title": "Visión de la escuela",
+   "x-ui": "textarea"
+  },
+  "misionUnt": {
+   "type": "string",
+   "title": "Misión de la universidad",
+   "x-ui": "textarea"
+  },
+  "visionUnt": {
+   "type": "string",
+   "title": "Visión de la universidad",
+   "x-ui": "textarea"
+  },
+  "valores": {
+   "type": "array",
+   "title": "Valores",
+   "items": {
+    "type": "object",
+    "title": "Valor",
+    "properties": {
+     "nombre": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     }
+    },
+    "required": [
+     "nombre"
+    ]
+   }
+  },
+  "historia": {
+   "type": "object",
+   "title": "Historia",
+   "properties": {
+    "fundacion": {
+     "type": "integer",
+     "title": "Año de fundación"
+    },
+    "resena": {
+     "type": "string",
+     "title": "Reseña",
+     "x-ui": "textarea"
+    },
+    "hitos": {
+     "type": "array",
+     "title": "Hitos",
+     "items": {
+      "type": "object",
+      "title": "Hito",
+      "properties": {
+       "año": {
+        "type": "integer",
+        "title": "Año"
+       },
+       "descripcion": {
+        "type": "string",
+        "title": "Descripción",
+        "x-ui": "textarea"
+       }
+      },
+      "required": [
+       "año"
+      ]
+     }
+    }
+   }
+  },
+  "objetivosEducacionales": {
+   "type": "array",
+   "title": "Objetivos educacionales",
+   "items": {
+    "type": "object",
+    "title": "Ítem",
+    "properties": {
+     "codigo": {
+      "type": "string",
+      "title": "Código"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     }
+    },
+    "required": [
+     "descripcion"
+    ]
+   }
+  },
+  "objetivosEducacionalesUnt": {
+   "type": "array",
+   "title": "Objetivos educacionales de la universidad",
+   "items": {
+    "type": "object",
+    "title": "Ítem",
+    "properties": {
+     "codigo": {
+      "type": "string",
+      "title": "Código"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     }
+    },
+    "required": [
+     "descripcion"
+    ]
+   }
+  },
+  "objetivosAcademicos": {
+   "type": "object",
+   "title": "Objetivos académicos",
+   "properties": {
+    "generica": {
+     "type": "string",
+     "title": "Competencia genérica",
+     "x-ui": "textarea"
+    },
+    "especificas": {
+     "type": "array",
+     "title": "Competencias específicas",
+     "items": {
+      "type": "string",
+      "title": "Competencia",
+      "x-ui": "textarea"
+     }
+    }
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Misión, visión, valores, historia y objetivos.",
+ "x-orden": 7
+}

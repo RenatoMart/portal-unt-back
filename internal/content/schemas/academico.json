@@ -1,0 +1,168 @@
+{
+ "type": "object",
+ "title": "Académico",
+ "properties": {
+  "gradoAcademico": {
+   "type": "string",
+   "title": "Grado académico"
+  },
+  "tituloProfesional": {
+   "type": "string",
+   "title": "Título profesional"
+  },
+  "perfilIngresante": {
+   "type": "array",
+   "title": "Perfil del ingresante",
+   "items": {
+    "type": "object",
+    "title": "Competencia",
+    "properties": {
+     "area": {
+      "type": "string",
+      "title": "Título"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     }
+    },
+    "required": [
+     "area"
+    ]
+   }
+  },
+  "perfilEgresado": {
+   "type": "array",
+   "title": "Perfil del egresado",
+   "items": {
+    "type": "object",
+    "title": "Competencia",
+    "properties": {
+     "area": {
+      "type": "string",
+      "title": "Título"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     }
+    },
+    "required": [
+     "area"
+    ]
+   }
+  },
+  "titulacion": {
+   "type": "array",
+   "title": "Modalidades de titulación",
+   "items": {
+    "type": "object",
+    "title": "Modalidad",
+    "properties": {
+     "modalidad": {
+      "type": "string",
+      "title": "Modalidad"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "requisitos": {
+      "type": "array",
+      "title": "Requisitos",
+      "items": {
+       "type": "string",
+       "title": "Texto"
+      }
+     }
+    },
+    "required": [
+     "modalidad"
+    ]
+   }
+  },
+  "tramites": {
+   "type": "array",
+   "title": "Trámites",
+   "items": {
+    "type": "object",
+    "title": "Trámite",
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Identificador"
+     },
+     "titulo": {
+      "type": "string",
+      "title": "Título"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "requisitos": {
+      "type": "array",
+      "title": "Requisitos",
+      "items": {
+       "type": "string",
+       "title": "Texto"
+      }
+     },
+     "pdfUrl": {
+      "type": "string",
+      "title": "PDF de requisitos",
+      "x-ui": "media"
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  },
+  "movilidad": {
+   "type": "array",
+   "title": "Movilidad",
+   "items": {
+    "type": "object",
+    "title": "Oportunidad",
+    "properties": {
+     "institucion": {
+      "type": "string",
+      "title": "Institución"
+     },
+     "tipo": {
+      "type": "string",
+      "title": "Tipo"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "modalidad": {
+      "type": "string",
+      "title": "Modalidad"
+     }
+    },
+    "required": [
+     "institucion"
+    ]
+   }
+  },
+  "perspectivasOcupacionales": {
+   "type": "array",
+   "title": "Perspectivas ocupacionales",
+   "items": {
+    "type": "string",
+    "title": "Texto"
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Perfiles, titulación, trámites, movilidad y campo laboral.",
+ "x-orden": 9
+}

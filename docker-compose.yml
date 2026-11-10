@@ -1,0 +1,32 @@
+# Uso:
+#   docker compose up --build                  -> API contra la base de DATABASE_URL (.env; hoy Neon)
+#   docker compose --profile local up --build  -> además levanta un Postgres local (ver DATABASE_URL en .env.example)
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      UPLOAD_DIR: /data/uploads
+      SEED_FILE: /app/seed/informatica.json
+    ports:
+      - "${PORT:-8080}:8080"
+    # Corre con tu UID para poder escribir en ./data/uploads (archivos subidos desde el panel).
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    volumes:
+      - ./data/uploads:/data/uploads
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    profiles: ["local"]
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: portal
+      POSTGRES_DB: portal
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

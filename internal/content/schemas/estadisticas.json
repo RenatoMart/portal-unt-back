@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "title": "Estadísticas de admisión",
+ "description": "Matriculados por ciclo, egresados y grados de Bachiller por año (página «Estadísticas» del panel de Admisión).",
+ "x-orden": 16,
+ "properties": {
+  "anuales": {
+   "type": "array",
+   "title": "Cifras por año (el más reciente primero)",
+   "items": {
+    "type": "object",
+    "title": "Año",
+    "properties": {
+     "anio": {
+      "type": "string",
+      "title": "Año (p. ej. 2025)"
+     },
+     "porCiclo": {
+      "type": "array",
+      "title": "Matriculados por ciclo (del 1.º al 10.º; escribe — si no hay dato)",
+      "maxItems": 10,
+      "items": {
+       "type": "string",
+       "title": "Ciclo"
+      }
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total de matriculados del año",
+      "minimum": 0
+     },
+     "egresados": {
+      "type": "integer",
+      "title": "Egresados del año (vacío si aún no corresponde)",
+      "minimum": 0
+     },
+     "bachilleres": {
+      "type": "integer",
+      "title": "Grados de Bachiller del año (vacío si aún no corresponde)",
+      "minimum": 0
+     },
+     "nota": {
+      "type": "string",
+      "title": "Nota al pie (p. ej. «cifras parciales del año en curso»)"
+     }
+    },
+    "required": [
+     "anio"
+    ]
+   }
+  },
+  "fuente": {
+   "type": "object",
+   "title": "Fuente de las cifras",
+   "properties": {
+    "label": {
+     "type": "string",
+     "title": "Nombre de la fuente"
+    },
+    "url": {
+     "type": "string",
+     "title": "Enlace"
+    }
+   }
+  }
+ }
+}

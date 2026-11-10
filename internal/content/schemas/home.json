@@ -1,0 +1,105 @@
+{
+ "type": "object",
+ "title": "Inicio",
+ "properties": {
+  "accesosRapidos": {
+   "type": "array",
+   "title": "Accesos rápidos",
+   "items": {
+    "type": "object",
+    "title": "Acceso",
+    "properties": {
+     "titulo": {
+      "type": "string",
+      "title": "Título"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción"
+     },
+     "icono": {
+      "type": "string",
+      "title": "Ícono",
+      "enum": [
+       "Award",
+       "BookOpen",
+       "Briefcase",
+       "Building2",
+       "Calendar",
+       "ClipboardList",
+       "Code",
+       "Cpu",
+       "Database",
+       "FileText",
+       "FlaskConical",
+       "Globe",
+       "GraduationCap",
+       "Handshake",
+       "Laptop",
+       "Library",
+       "Lightbulb",
+       "Mail",
+       "MapPin",
+       "Microscope",
+       "Network",
+       "Newspaper",
+       "Phone",
+       "Rocket",
+       "School",
+       "ShieldCheck",
+       "Star",
+       "Trophy",
+       "UserCheck",
+       "Users"
+      ]
+     },
+     "link": {
+      "type": "string",
+      "title": "Ruta"
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  },
+  "ambientes": {
+   "type": "array",
+   "title": "Ambientes",
+   "items": {
+    "type": "object",
+    "title": "Ambiente",
+    "properties": {
+     "badge": {
+      "type": "string",
+      "title": "Etiqueta"
+     },
+     "titulo": {
+      "type": "string",
+      "title": "Título"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "imagen": {
+      "type": "string",
+      "title": "Imagen",
+      "x-ui": "media"
+     },
+     "alt": {
+      "type": "string",
+      "title": "Texto alternativo"
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Accesos rápidos y ambientes destacados de la portada.",
+ "x-orden": 6
+}

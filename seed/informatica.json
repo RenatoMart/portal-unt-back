@@ -1,0 +1,2032 @@
+{
+ "universidad": {
+  "slug": "unt",
+  "nombre": "Universidad Nacional de Trujillo",
+  "siglas": "UNT"
+ },
+ "facultad": {
+  "slug": "fcfym",
+  "nombre": "Facultad de Ciencias Físicas y Matemáticas"
+ },
+ "escuela": {
+  "slug": "informatica",
+  "nombre": "Escuela Profesional de Informática",
+  "dominio": "inf.unitru.edu.pe"
+ },
+ "contenido": {
+  "universidad": {
+   "site": {
+    "universidad": {
+     "nombre": "Universidad Nacional de Trujillo",
+     "siglas": "UNT",
+     "url": "https://www.unitru.edu.pe",
+     "dominio": "inf.unitru.edu.pe"
+    },
+    "enlaces": {
+     "libroReclamaciones": "https://reclamos.servicios.gob.pe/?institution_id=247",
+     "bolsaTrabajo": "#"
+    },
+    "enlacesInstitucionales": [
+     {
+      "label": "Sistema de Gestión Académica (SGA)",
+      "url": "http://aplicaciones.unitru.edu.pe/"
+     },
+     {
+      "label": "Sistema Único de Virtualización (SUV)",
+      "url": "http://suv2.unitru.edu.pe"
+     },
+     {
+      "label": "Aula Virtual",
+      "url": "https://aulavirtual2.unitru.edu.pe"
+     }
+    ]
+   },
+   "branding": {
+    "logos": {
+     "universidad": "asset:profiles/escuela/assets/logo-universidad.png",
+     "libroReclamaciones": "asset:profiles/escuela/assets/libro-reclamaciones.svg",
+     "bolsaTrabajo": "asset:profiles/escuela/assets/logo-bolsa-trabajo.png"
+    },
+    "alt": {
+     "universidad": "Universidad Nacional de Trujillo",
+     "bolsaTrabajo": "Bolsa de trabajo"
+    }
+   },
+   "identidad": {
+    "misionUnt": "Somos la primera universidad republicana del Perú, formamos profesionales y académicos competitivos, con calidad, críticos, éticos y socialmente responsables; creamos valor generando y transfiriendo conocimiento científico, tecnológico, humanístico e innovador, para el desarrollo sostenible de la Región La Libertad y del país.",
+    "visionUnt": "Al 2024, ubicada entre las cinco primeras universidades del Perú, reconocida por su calidad, por su vocación democrática, por la formación integral del talento humano, la investigación científica, tecnológica, humanística y la innovación; con responsabilidad social satisface a los grupos de interés y contribuye al desarrollo sostenible de la Región La Libertad y el país.",
+    "objetivosEducacionalesUnt": [
+     {
+      "codigo": "4.1",
+      "descripcion": "Garantizar la calidad del proceso de formación integral de los estudiantes mediante el logro de las competencias previstas en el perfil de egreso y la satisfacción de los grupos de interés."
+     },
+     {
+      "codigo": "4.2",
+      "descripcion": "Implementar estrategias de mejora curricular como resultado de la evaluación de la gestión académica al programa de formación, dando cuenta del cumplimiento de la misión y objetivos de calidad, en el marco del modelo educativo institucional."
+     },
+     {
+      "codigo": "4.3",
+      "descripcion": "Contribuir socialmente al desarrollo y competitividad del país, desde la acción formadora de alta calidad."
+     }
+    ]
+   },
+   "investigacion": {
+    "conveniosOrni": {
+     "portal": "https://orni.unitru.edu.pe/convenios/",
+     "comoSuscribir": "https://orni.unitru.edu.pe/como-suscribir-un-convenio-con-la-unt/",
+     "becasYRedes": "https://orni.unitru.edu.pe/convenios/becas-y-redes/",
+     "internacionales": [
+      {
+       "pais": "Estados Unidos",
+       "url": "https://orni.unitru.edu.pe/estados-unidos/"
+      },
+      {
+       "pais": "México",
+       "url": "https://orni.unitru.edu.pe/mexico/"
+      },
+      {
+       "pais": "Brasil",
+       "url": "https://orni.unitru.edu.pe/brasil/"
+      },
+      {
+       "pais": "Uruguay",
+       "url": "https://orni.unitru.edu.pe/urugay/"
+      },
+      {
+       "pais": "Paraguay",
+       "url": "https://orni.unitru.edu.pe/paraguay/"
+      },
+      {
+       "pais": "Argentina",
+       "url": "https://orni.unitru.edu.pe/argentina/"
+      },
+      {
+       "pais": "Colombia",
+       "url": "https://orni.unitru.edu.pe/colombia/"
+      },
+      {
+       "pais": "Ecuador",
+       "url": "https://orni.unitru.edu.pe/ecuador/"
+      },
+      {
+       "pais": "Cuba",
+       "url": "https://orni.unitru.edu.pe/cuba/"
+      },
+      {
+       "pais": "Chile",
+       "url": "https://orni.unitru.edu.pe/chile/"
+      },
+      {
+       "pais": "Costa Rica",
+       "url": "https://orni.unitru.edu.pe/costa-rica/"
+      },
+      {
+       "pais": "Puerto Rico",
+       "url": "https://orni.unitru.edu.pe/puerto-rico/"
+      },
+      {
+       "pais": "España",
+       "url": "https://orni.unitru.edu.pe/espana/"
+      },
+      {
+       "pais": "Nigeria",
+       "url": "https://orni.unitru.edu.pe/nigeria/"
+      },
+      {
+       "pais": "Italia",
+       "url": "https://orni.unitru.edu.pe/italia/"
+      },
+      {
+       "pais": "República Checa",
+       "url": "https://orni.unitru.edu.pe/republica-checa/"
+      },
+      {
+       "pais": "Alemania",
+       "url": "https://orni.unitru.edu.pe/alemania/"
+      },
+      {
+       "pais": "Francia",
+       "url": "https://orni.unitru.edu.pe/francia/"
+      },
+      {
+       "pais": "Rusia",
+       "url": "https://orni.unitru.edu.pe/rusia/"
+      },
+      {
+       "pais": "Israel",
+       "url": "https://orni.unitru.edu.pe/israel/"
+      },
+      {
+       "pais": "Bolivia",
+       "url": "https://orni.unitru.edu.pe/bolivia/"
+      },
+      {
+       "pais": "Austria",
+       "url": "https://orni.unitru.edu.pe/austria/"
+      }
+     ],
+     "nacionales": [
+      {
+       "nombre": "Universidades",
+       "descripcion": "Convenios con universidades del país, organizados por región.",
+       "url": "https://orni.unitru.edu.pe/universidades/"
+      },
+      {
+       "nombre": "Gobiernos regionales",
+       "descripcion": "Alianzas con gobiernos regionales.",
+       "url": "https://orni.unitru.edu.pe/gobiernos-regionales-y-locales/"
+      },
+      {
+       "nombre": "Gobiernos locales",
+       "descripcion": "Alianzas con municipalidades.",
+       "url": "https://orni.unitru.edu.pe/gobiernos-locales/"
+      },
+      {
+       "nombre": "Instituciones públicas",
+       "descripcion": "Convenios con instituciones y redes nacionales.",
+       "url": "https://orni.unitru.edu.pe/instituciones-y-redes-nacionales/"
+      },
+      {
+       "nombre": "Instituciones privadas",
+       "descripcion": "Convenios con empresas e instituciones privadas.",
+       "url": "https://orni.unitru.edu.pe/empresas/"
+      },
+      {
+       "nombre": "Organizaciones sin fines de lucro",
+       "descripcion": "Convenios con organizaciones no gubernamentales.",
+       "url": "https://orni.unitru.edu.pe/organizaciones-sin-fines-de-lucro/"
+      }
+     ]
+    }
+   }
+  },
+  "facultad": {
+   "site": {
+    "facultad": "Facultad de Ciencias Físicas y Matemáticas"
+   },
+   "autoridades": {
+    "decano": {
+     "nombre": "Dr. Mario Elder Chávez Bacilio",
+     "cargo": "Decano",
+     "facultad": "Facultad de Ciencias Físicas y Matemáticas"
+    }
+   }
+  },
+  "escuela": {
+   "site": {
+    "programa": {
+     "nombre": "Escuela Profesional de Informática",
+     "nombreCorto": "Informática"
+    },
+    "denominacion": "Escuela Profesional",
+    "wordmark": {
+     "linea1": "Informática",
+     "linea2": "UNT"
+    },
+    "tagline": "Desarrolla soluciones innovadoras que impacten al mundo.",
+    "hero": {
+     "eyebrow": "Escuela Profesional de",
+     "titulo": {
+      "linea1": "Ingeniería",
+      "linea2": "Informática"
+     },
+     "descripcion": "Prepárate para construir soluciones innovadoras en un sector en constante evolución. Sé parte del futuro digital y transforma el mundo con tu conocimiento.",
+     "ctas": {
+      "primary": {
+       "label": "Ver Plan de Estudios",
+       "to": "/academico/malla-curricular"
+      },
+      "secondary": {
+       "label": "Perfiles académicos",
+       "to": "/academico/perfiles"
+      }
+     }
+    },
+    "acreditacion": {
+     "entidad": "ICACIT",
+     "estado": "acreditada",
+     "texto": "Acreditada internacionalmente por ICACIT",
+     "mostrarSello": true
+    },
+    "cifras": [
+     {
+      "numero": "30+",
+      "etiqueta": "Años formando profesionales",
+      "sub": "Programa fundado en 1995"
+     },
+     {
+      "numero": "215",
+      "etiqueta": "Créditos académicos",
+      "sub": "En 10 ciclos de formación"
+     },
+     {
+      "numero": "ICACIT",
+      "etiqueta": "Acreditación internacional",
+      "sub": "Ciclo de evaluación 2020"
+     }
+    ],
+    "decana": {
+     "nombre": "Mg. Edwin Ricardo Mendoza Torres",
+     "cargo": "Director de la Escuela Profesional de Informática",
+     "mensaje": "La Escuela Profesional de Informática forma profesionales en Ciencia de la Computación con bases sólidas, siguiendo el estándar internacional de la ACM, para liderar el desarrollo de la disciplina en el país.",
+     "video": {
+      "youtubeId": "",
+      "start": 0
+     }
+    }
+   },
+   "branding": {
+    "logos": {
+     "escuela": "asset:profiles/escuela/assets/logo-escuela.svg"
+    },
+    "heroImages": [
+     {
+      "src": "asset:profiles/escuela/assets/hero/frontis-escuela.webp",
+      "position": "center 40%"
+     },
+     {
+      "src": "asset:profiles/escuela/assets/hero/unt-portada.webp",
+      "position": "center 40%"
+     }
+    ],
+    "alt": {
+     "escuela": "Escuela Profesional de Informática - UNT"
+    }
+   },
+   "seo": {
+    "title": "Escuela Profesional de Informática | Universidad Nacional de Trujillo",
+    "description": "Escuela Profesional de Informática de la Universidad Nacional de Trujillo (UNT), acreditada internacionalmente por ICACIT. Forma Bachilleres en Ciencias de la Computación e Ingenieros Informáticos desde 1995.",
+    "lang": "es"
+   },
+   "navegacion": {
+    "menu": [
+     {
+      "name": "Inicio",
+      "path": "/"
+     },
+     {
+      "name": "Nosotros",
+      "path": "/nosotros",
+      "groups": [
+       {
+        "label": "Identidad",
+        "items": [
+         {
+          "name": "Historia",
+          "path": "/nosotros/historia"
+         },
+         {
+          "name": "Misión y Visión",
+          "path": "/nosotros/mision-vision",
+          "navAs": [
+           {
+            "name": "Misión",
+            "path": "/nosotros/mision-vision#mision"
+           },
+           {
+            "name": "Visión",
+            "path": "/nosotros/mision-vision#vision"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Organización",
+      "path": "/organizacion",
+      "groups": [
+       {
+        "label": "Autoridades",
+        "items": [
+         {
+          "name": "Dirección",
+          "path": "/organizacion/direccion",
+          "navAs": [
+           {
+            "name": "Director de escuela",
+            "path": "/organizacion/direccion#escuela"
+           },
+           {
+            "name": "Director de departamento",
+            "path": "/organizacion/direccion#departamento"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Órganos de Gobierno",
+        "items": [
+         {
+          "name": "Órganos de Gobierno",
+          "path": "/organizacion/organos-gobierno",
+          "navAs": [
+           {
+            "name": "Decano",
+            "path": "/organizacion/organos-gobierno#decano"
+           },
+           {
+            "name": "Centro Federado",
+            "path": "/organizacion/organos-gobierno#centro-federado"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Personal",
+        "items": [
+         {
+          "name": "Docentes",
+          "path": "/organizacion/docentes"
+         },
+         {
+          "name": "Administrativos",
+          "path": "/organizacion/administrativos"
+         }
+        ]
+       },
+       {
+        "label": "Comités",
+        "items": [
+         {
+          "name": "Comités",
+          "path": "/organizacion/comites",
+          "navAs": [
+           {
+            "name": "Comité de Calidad",
+            "path": "/organizacion/comites#calidad"
+           },
+           {
+            "name": "Comité Técnico de Currículo",
+            "path": "/organizacion/comites#curriculo"
+           },
+           {
+            "name": "Comité de Tutoría y Consejería",
+            "path": "/organizacion/comites#tutoria"
+           },
+           {
+            "name": "Comité de Seguimiento al Egresado",
+            "path": "/organizacion/comites#egresado"
+           },
+           {
+            "name": "Comité de Investigación",
+            "path": "/organizacion/comites#investigacion"
+           },
+           {
+            "name": "Comité de Responsabilidad Social",
+            "path": "/organizacion/comites#responsabilidad"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Estructura",
+        "items": [
+         {
+          "name": "Mapa de procesos",
+          "path": "/organizacion/estructura"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Académico",
+      "path": "/academico",
+      "groups": [
+       {
+        "label": "Formación",
+        "items": [
+         {
+          "name": "Objetivos",
+          "path": "/academico/objetivos",
+          "navAs": [
+           {
+            "name": "Objetivos académicos",
+            "path": "/academico/objetivos#academicos"
+           },
+           {
+            "name": "Objetivos educacionales",
+            "path": "/academico/objetivos#educativos"
+           }
+          ]
+         },
+         {
+          "name": "Perfiles",
+          "path": "/academico/perfiles",
+          "navAs": [
+           {
+            "name": "Perfil de ingreso",
+            "path": "/academico/perfiles#ingreso"
+           },
+           {
+            "name": "Perfil de egreso",
+            "path": "/academico/perfiles#egreso"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Plan de estudios",
+        "items": [
+         {
+          "name": "Malla curricular",
+          "path": "/academico/malla-curricular"
+         },
+         {
+          "name": "Titulación",
+          "path": "/academico/titulacion"
+         }
+        ]
+       },
+       {
+        "label": "Recursos",
+        "items": [
+         {
+          "name": "Laboratorios",
+          "path": "/academico/laboratorios"
+         }
+        ]
+       },
+       {
+        "label": "Vinculación",
+        "items": [
+         {
+          "name": "Convenios",
+          "path": "/academico/convenios"
+         },
+         {
+          "name": "Movilidad",
+          "path": "/academico/movilidad"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Investigación",
+      "path": "/investigacion",
+      "groups": [
+       {
+        "label": "Producción",
+        "items": [
+         {
+          "name": "Líneas de investigación",
+          "path": "/investigacion/lineas"
+         },
+         {
+          "name": "Publicaciones",
+          "path": "/investigacion/publicaciones"
+         },
+         {
+          "name": "Revistas",
+          "path": "/investigacion/revistas"
+         }
+        ]
+       },
+       {
+        "label": "Proyectos",
+        "items": [
+         {
+          "name": "Proyectos",
+          "path": "/investigacion/proyectos",
+          "navAs": [
+           {
+            "name": "Proyectos de investigación",
+            "path": "/investigacion/proyectos#investigacion"
+           },
+           {
+            "name": "Proyectos y tesis",
+            "path": "/investigacion/proyectos#tesis"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Contacto",
+      "path": "/contacto"
+     }
+    ],
+    "admision": [
+     {
+      "label": "Postulantes",
+      "items": [
+       {
+        "name": "Guía del postulante",
+        "path": "/admision/guia"
+       }
+      ]
+     },
+     {
+      "label": "Estadísticas (últimos 5 años)",
+      "items": [
+       {
+        "name": "Ingresantes",
+        "path": "#",
+        "external": true
+       },
+       {
+        "name": "Matriculados",
+        "path": "#",
+        "external": true
+       },
+       {
+        "name": "Graduados",
+        "path": "#",
+        "external": true
+       },
+       {
+        "name": "Titulados",
+        "path": "#",
+        "external": true
+       }
+      ]
+     },
+     {
+      "label": "Documentos",
+      "items": [
+       {
+        "name": "Resoluciones",
+        "path": "/admision/resoluciones"
+       },
+       {
+        "name": "Política de Gestión de Calidad",
+        "path": "https://drive.google.com/file/d/1frtwwoFOHq9FcjUr88d5axbL-abLF2Ik/view?usp=drive_link",
+        "external": true
+       },
+       {
+        "name": "Gestión de la Formación en Pregrado",
+        "path": "/admision/gestion-formacion-pregrado"
+       }
+      ]
+     }
+    ]
+   },
+   "avisos": {
+    "items": []
+   },
+   "home": {
+    "accesosRapidos": [
+     {
+      "titulo": "Perfiles Académicos",
+      "descripcion": "Perfil de ingreso y de egreso del programa.",
+      "icono": "UserCheck",
+      "link": "/academico/perfiles"
+     },
+     {
+      "titulo": "Plan de Estudios",
+      "descripcion": "Malla curricular actualizada por ciclos.",
+      "icono": "BookOpen",
+      "link": "/academico/malla-curricular"
+     },
+     {
+      "titulo": "Plana Docente",
+      "descripcion": "Profesores e investigadores comprometidos.",
+      "icono": "Users",
+      "link": "/organizacion/docentes"
+     },
+     {
+      "titulo": "Investigación",
+      "descripcion": "Líneas, proyectos y publicaciones activas.",
+      "icono": "FlaskConical",
+      "link": "/investigacion/proyectos"
+     },
+     {
+      "titulo": "Grados y Títulos",
+      "descripcion": "Pasos y requisitos para tu titulación.",
+      "icono": "GraduationCap",
+      "link": "/academico/titulacion"
+     },
+     {
+      "titulo": "Convenios",
+      "descripcion": "Alianzas con instituciones y empresas aliadas.",
+      "icono": "Handshake",
+      "link": "/academico/convenios"
+     }
+    ],
+    "ambientes": [
+     {
+      "badge": "Ambiente",
+      "titulo": "Laboratorios",
+      "descripcion": "Espacios equipados con computadoras donde se desarrollan las prácticas de las experiencias curriculares teórico-práctico-laboratorio de la formación en Informática.",
+      "imagen": "https://picsum.photos/seed/laboratorios/800/600",
+      "alt": "Laboratorios de la Escuela de Informática"
+     }
+    ]
+   },
+   "identidad": {
+    "mision": "Formación académica de recursos humanos en computación a nivel de pregrado, con el objetivo de generar y difundir el conocimiento comprometido con los desafíos nacionales e internacionales, que llevan al avance científico y tecnológico de la computación.",
+    "vision": "La Escuela Profesional de Informática (EPI) será líder nacional en la enseñanza e investigación, preparando ciudadanos que puedan contribuir con la creatividad, la humanidad y la innovación para una sociedad global justa y con éxito.",
+    "valores": [
+     {
+      "nombre": "Verdad",
+      "descripcion": "Búsqueda y comunicación honesta del conocimiento en la formación y la práctica profesional."
+     },
+     {
+      "nombre": "Honestidad",
+      "descripcion": "Coherencia entre lo que se piensa, se dice y se hace en la vida académica y profesional."
+     },
+     {
+      "nombre": "Honradez",
+      "descripcion": "Rectitud e integridad en el actuar personal, académico y de investigación."
+     },
+     {
+      "nombre": "Libertad",
+      "descripcion": "Autonomía de pensamiento y de acción, ejercida con responsabilidad."
+     },
+     {
+      "nombre": "Solidaridad",
+      "descripcion": "Compromiso con el bienestar de la comunidad universitaria y de la sociedad."
+     },
+     {
+      "nombre": "Responsabilidad",
+      "descripcion": "Cumplimiento consciente de los deberes académicos, profesionales y sociales."
+     }
+    ],
+    "historia": {
+     "fundacion": 1995,
+     "resena": "El programa de estudios de la Escuela Profesional de Informática (EPI) de la Universidad Nacional de Trujillo hace ciencia de la computación desde 1995, impulsado por docentes del Departamento de Matemáticas. Sus primeras clases se dictaron en el aula F9 de la Escuela de Física, con un laboratorio de 8 computadoras Olivetti.",
+     "hitos": [
+      {
+       "año": 1995,
+       "descripcion": "Fundación del programa de estudios el 12 de septiembre, impulsado por docentes del Departamento de Matemáticas. Primeras clases en el aula F9 de la Escuela de Física, con un laboratorio de 8 computadoras Olivetti. Prof. Oswaldo Sánchez Rosales, primer coordinador."
+      },
+      {
+       "año": 1996,
+       "descripcion": "El Dr. Ausberto Castro asume como primer Director de Escuela. El 25 de abril, el Consejo Universitario aprueba ajustes al currículo del programa."
+      },
+      {
+       "año": 1997,
+       "descripcion": "Aprobación oficial del currículo mediante Resolución Rectoral No. 1037-97/UNT, del 29 de mayo."
+      },
+      {
+       "año": 2018,
+       "descripcion": "Aprobación del currículo vigente del programa de estudios de Informática mediante Resolución de Consejo Universitario No. 065-2018/UNT, alineado al estándar internacional de la ACM (Association for Computing Machinery)."
+      }
+     ]
+    },
+    "objetivosEducacionales": [
+     {
+      "codigo": "OE1",
+      "descripcion": "Hayan participado en proyectos multidisciplinarios para resolver problemas computacionales en diferentes ámbitos de la sociedad demostrando su competencia profesional e integridad."
+     },
+     {
+      "codigo": "OE2",
+      "descripcion": "Haya mejorado sus competencias profesionales o de investigación a lo largo de su vida."
+     },
+     {
+      "codigo": "OE3",
+      "descripcion": "Hayan sido un agente de cambio haciendo uso de la computación, con responsabilidad social y ética para lograr el desarrollo sostenible de la región y del país."
+     }
+    ],
+    "objetivosAcademicos": {
+     "generica": "Demuestra conocimientos teóricos-prácticos del campo de la informática que lo habilitan para desenvolverse como profesionales e investigadores en ciencia computacional, competentes e íntegros con responsabilidad social, capaces de resolver problemas computacionales en diferentes ámbitos de la sociedad, con calidad y rigor científico para lograr el desarrollo sostenible de la región y del país.",
+     "especificas": [
+      "Participa en proyectos multidisciplinarios para resolver problemas computacionales en diferentes ámbitos de la sociedad demostrando su competencia profesional e integridad.",
+      "Aplica con ética profesional conocimientos computacionales teórico-práctico-aplicación involucrándose como actor principal del desarrollo de la sociedad."
+     ]
+    }
+   },
+   "autoridades": {
+    "director": {
+     "nombre": "Mg. Edwin Ricardo Mendoza Torres",
+     "cargo": "Director de la Escuela Profesional de Informática",
+     "correo": "informatica@unitru.edu.pe",
+     "bio": "Magíster, docente del Departamento Académico de Informática de la Universidad Nacional de Trujillo."
+    },
+    "directorDepartamento": {
+     "nombre": "Dr. Jorge Luis Gutiérrez Gutiérrez",
+     "cargo": "Director del Departamento Académico de Informática",
+     "correo": "informatica@unitru.edu.pe",
+     "bio": "Doctor, docente del Departamento Académico de Informática de la Universidad Nacional de Trujillo."
+    },
+    "coordinadores": [],
+    "organigrama": {
+     "nombre": "Facultad",
+     "cargo": "Decano(a)",
+     "hijos": [
+      {
+       "nombre": "Escuela Profesional",
+       "cargo": "Director(a) de Escuela"
+      },
+      {
+       "nombre": "Departamentos Académicos",
+       "cargo": "Jefe(s) de Departamento"
+      },
+      {
+       "nombre": "Unidad de Segunda Especialidad",
+       "cargo": ""
+      },
+      {
+       "nombre": "Unidad de Investigación",
+       "cargo": ""
+      },
+      {
+       "nombre": "Unidad de Posgrado",
+       "cargo": ""
+      }
+     ]
+    }
+   },
+   "academico": {
+    "gradoAcademico": "Bachiller en Ciencias de la Computación",
+    "tituloProfesional": "Ingeniero Informático",
+    "perfilIngresante": [
+     {
+      "area": "Formación General",
+      "descripcion": "Posee información básica en las ciencias naturales, sociales y formales, así como de la cultura humanística en perspectiva histórica a nivel del Perú y del mundo."
+     },
+     {
+      "area": "Comunicación",
+      "descripcion": "Posee habilidades de registro, uso y reelaboración de la información y el uso correcto del lenguaje, con el propósito de expresar y comprender sus ideas y las que recibe de su entorno."
+     },
+     {
+      "area": "Lógico-Matemática",
+      "descripcion": "Reconoce y aplica nociones fundamentales de lógica matemática para resolver problemas en el contexto computacional y ciencias afines."
+     },
+     {
+      "area": "Idioma Inglés",
+      "descripcion": "Maneja el idioma inglés a nivel básico, que le permita asimilar los conceptos informáticos que fortalecerán su formación."
+     },
+     {
+      "area": "Habilidades Interpersonales",
+      "descripcion": "Denota en sus relaciones intra e interpersonales autodominio y compañerismo para integrarse y desempeñarse en equipo, así como interés permanente en los estudios."
+     },
+     {
+      "area": "Ética",
+      "descripcion": "Denota conducta ética en lo personal y social."
+     },
+     {
+      "area": "Pensamiento Abstracto",
+      "descripcion": "Denota capacidad de abstracción para la elaboración de modelos de la realidad y para la solución de problemas."
+     }
+    ],
+    "perfilEgresado": [
+     {
+      "area": "Unidad de Competencia 1",
+      "descripcion": "Participa en proyectos multidisciplinarios para resolver problemas computacionales en diferentes ámbitos de la sociedad, demostrando su competencia profesional e integridad. Capacidades terminales: maneja e integra la abstracción, el pensamiento sistémico, la experimentación y el trabajo en equipo; desarrolla proyectos con iniciativa y espíritu emprendedor; aprende de forma autónoma a lo largo de su vida; se desenvuelve y comunica eficazmente en equipo para alcanzar una meta común; comprende su responsabilidad profesional, ética, legal, de seguridad y social; realiza investigaciones con rigor científico; y contribuye con los resultados de la investigación a resolver problemas de la comunidad nacional e internacional."
+     },
+     {
+      "area": "Unidad de Competencia 2",
+      "descripcion": "Aplica con ética profesional conocimientos computacionales teórico-práctico-aplicación, involucrándose como actor principal del desarrollo de la sociedad. Capacidades terminales: aplica fundamentos matemáticos, principios algorítmicos y teoría de ciencia de la computación en el modelamiento y diseño de sistemas basados en computadora; aplica principios de diseño y desarrollo computacional en la construcción de sistemas de software y nuevas arquitecturas de cómputo; realiza proyectos computacionales multidisciplinarios; desarrolla métodos y modelos eficientes para resolver problemas computacionales; diseña algoritmos eficientes para sistemas gestores de bases de datos, redes, inteligencia artificial y procesamiento gráfico; proyecta y construye software base y de aplicación de alta calidad y bajo costo; y reconoce y valora las relaciones entre Informática y Sociedad."
+     }
+    ],
+    "titulacion": [
+     {
+      "modalidad": "Tesis de Investigación",
+      "descripcion": "Elaboración y sustentación de una tesis de investigación inédita, conforme a la Directiva y el reglamento del Comité de Dirección de la EPI, aprobados por el Consejo de Facultad.",
+      "requisitos": [
+       "Tener el grado académico de Bachiller en Ciencias de la Computación",
+       "Elaborar una tesis de investigación inédita",
+       "Sustentar la tesis ante el jurado designado"
+      ]
+     },
+     {
+      "modalidad": "Trabajo de Suficiencia Profesional",
+      "descripcion": "Elaboración y sustentación de un trabajo de suficiencia profesional inédito, conforme a la Directiva y el reglamento del Comité de Dirección de la EPI, aprobados por el Consejo de Facultad.",
+      "requisitos": [
+       "Tener el grado académico de Bachiller en Ciencias de la Computación",
+       "Elaborar un trabajo de suficiencia profesional inédito",
+       "Sustentar el trabajo ante el jurado designado"
+      ]
+     }
+    ],
+    "tramites": [
+     {
+      "id": "bachiller",
+      "titulo": "Grado de Bachiller en Ciencias de la Computación",
+      "descripcion": "Requisitos para ser declarado expedito para optar el Grado de Bachiller, según el Art. 45.1 de la Ley Universitaria N° 30220.",
+      "requisitos": [
+       "Aprobar un total de 213 créditos entre estudios generales, específicos y de especialidad del currículo de la EPI",
+       "Aprobar un trabajo de investigación, según la Directiva del Comité de Dirección de Escuela aprobada por el Consejo de Facultad",
+       "Acreditar, con certificado de aprobación, el conocimiento del idioma inglés en los niveles básico e intermedio"
+      ],
+      "pdfUrl": "asset:public/Requisitos_Bachiller.pdf"
+     },
+     {
+      "id": "titulo",
+      "titulo": "Título Profesional de Ingeniero Informático",
+      "descripcion": "Requisitos para ser declarado expedito para optar el Título Profesional, según el Art. 45.2 de la Ley Universitaria N° 30220.",
+      "requisitos": [
+       "Tener el grado académico de Bachiller en Ciencias de la Computación",
+       "Aprobar una tesis de investigación inédita o un trabajo de suficiencia profesional inédito",
+       "Cumplir la Directiva y el reglamento de elaboración y sustentación aprobados por el Consejo de Facultad"
+      ],
+      "pdfUrl": "asset:public/Requisitos_Titulo.pdf"
+     }
+    ],
+    "movilidad": [
+     {
+      "institucion": "Instituto de Ciencias Matemáticas y de Computación (ICMC), Universidad de São Paulo, Brasil",
+      "tipo": "Movilidad estudiantil",
+      "descripcion": "Convenio para el intercambio de estudiantes del 4.° año de la EPI, aprobado por Resolución de Consejo Universitario N° 009-2014/UNT. Desde 2015, los tres primeros estudiantes de cada promoción son beneficiarios de esta movilidad en São Paulo, Brasil.",
+      "modalidad": "Anual"
+     },
+     {
+      "institucion": "CONCYTEC",
+      "tipo": "Movilidad docente",
+      "descripcion": "La EPI no cuenta actualmente con convenios propios de movilidad docente; sin embargo, el CONCYTEC fomenta la movilidad de docentes con apoyo financiero.",
+      "modalidad": "Apoyo financiero externo"
+     }
+    ],
+    "perspectivasOcupacionales": [
+     "Desarrollo de software inteligente y de aplicaciones móviles",
+     "Entrenamiento de modelos computacionales de procesamiento gráfico",
+     "Análisis y diseño de software empresarial",
+     "Gestión de proyectos informáticos",
+     "Asesoría y/o administración de empresas dedicadas a la Informática",
+     "Aplicación de modelos matemáticos, heurísticos, estadísticos e informáticos",
+     "Participación en centros de investigación"
+    ]
+   },
+   "investigacion": {
+    "lineasInvestigacion": [
+     {
+      "nombre": "Algoritmos y Complejidad",
+      "descripcion": "Diseño y análisis de algoritmos, estrategias algorítmicas, lenguajes formales y autómatas, y compiladores.",
+      "responsable": "Docentes del área"
+     },
+     {
+      "nombre": "Ingeniería de Software",
+      "descripcion": "Métodos, procesos y herramientas para el desarrollo, arquitectura y calidad de sistemas de software.",
+      "responsable": "Docentes del área"
+     },
+     {
+      "nombre": "Administración de la Información",
+      "descripcion": "Diseño, optimización y administración de bases de datos, incluyendo bases de datos avanzadas y distribuidas.",
+      "responsable": "Docentes del área"
+     },
+     {
+      "nombre": "Sistemas Inteligentes",
+      "descripcion": "Inteligencia artificial, aprendizaje automático, percepción y visión por computadora, y robótica.",
+      "responsable": "Docentes del área"
+     },
+     {
+      "nombre": "Arquitectura de Computadoras, Redes y Comunicaciones",
+      "descripcion": "Organización de computadoras, redes de datos, sistemas operativos y seguridad informática.",
+      "responsable": "Docentes del área"
+     },
+     {
+      "nombre": "Gráficos, Visualización e Interacción Humano-Computador",
+      "descripcion": "Computación gráfica, interacción humano-computador y tecnologías inmersivas.",
+      "responsable": "Docentes del área"
+     }
+    ],
+    "proyectos": [],
+    "publicaciones": [],
+    "revistas": [
+     {
+      "nombre": "Científica TechNoLogica",
+      "editorial": "Universidad Nacional de Trujillo · Filial Valle Jequetepeque",
+      "descripcion": "Difunde investigación científica, tecnológica y profesional en informática, ingeniería de sistemas y áreas afines: ciencia de datos, inteligencia artificial, ciberseguridad, ingeniería de software, IoT, computación en la nube y criptografía. Promueve la investigación, la innovación y el intercambio de conocimiento entre estudiantes, docentes y profesionales.",
+      "numeroActual": {
+       "titulo": "Vol. 1, N.º 3 (2026) · julio - septiembre",
+       "tema": "Fundamentos matemáticos y teóricos de las bases de datos: álgebra y cálculo relacional, normalización y forma normal de Boyce-Codd (BCNF).",
+       "articulos": [
+        "Fundamentos matemáticos de las consultas relacionales aplicados a un sistema de gestión de bolsa de trabajo",
+        "Extorsión e inseguridad ciudadana percibida en Chepén: un análisis correlacional con datos simulados",
+        "Diseño e implementación de un sistema de gestión de cine con MySQL y VBA Excel",
+        "Formas normales en bases de datos relacionales: de la Primera a la Quinta Forma Normal y BCNF",
+        "UNITRABAJO: una base de datos para la gestión de ofertas laborales estudiantiles en la Facultad de Ingeniería"
+       ]
+      },
+      "enlaces": [
+       {
+        "etiqueta": "Sitio de la revista",
+        "url": "https://revistas.unitru.edu.pe/index.php/ctech"
+       },
+       {
+        "etiqueta": "Número actual",
+        "url": "https://revistas.unitru.edu.pe/index.php/ctech/issue/current"
+       },
+       {
+        "etiqueta": "Archivo",
+        "url": "https://revistas.unitru.edu.pe/index.php/ctech/issue/archive"
+       },
+       {
+        "etiqueta": "Envíos",
+        "url": "https://revistas.unitru.edu.pe/index.php/ctech/about/submissions"
+       }
+      ],
+      "correo": "technologica@unitru.edu.pe",
+      "direccion": "Calle Ayacucho 282, Jequetepeque, Pacasmayo, La Libertad, Perú"
+     }
+    ],
+    "convenios": []
+   },
+   "admision": {
+    "modalidades": [
+     {
+      "titulo": "Examen Ordinario",
+      "dirigidoA": "Egresados de educación secundaria del país o del extranjero.",
+      "vacantes": "18 vacantes en Ing. Informática (Admisión 2027-I)",
+      "descripcion": "Ingreso mediante examen de admisión presencial. Costo de inscripción: S/ 400. Examen: 22 o 23 de agosto de 2026, según área."
+     },
+     {
+      "titulo": "CEPUNT-I",
+      "dirigidoA": "Egresados del Centro Preuniversitario de la UNT (CEPUNT).",
+      "vacantes": "14 vacantes en Ing. Informática (Admisión 2027-I)",
+      "descripcion": "Ingreso mediante tres evaluaciones sumativas a lo largo del ciclo (24 de mayo, 28 de junio y 02 de agosto de 2026). Más información en cepunt.edu.pe."
+     },
+     {
+      "titulo": "Quinto de Secundaria",
+      "dirigidoA": "Estudiantes que cursan el quinto año de secundaria.",
+      "vacantes": "3 vacantes en Ing. Informática (Admisión 2027-I)",
+      "descripcion": "Reserva de vacante con constancia de estudios y autorización del padre o apoderado; la acreditación final se completa al egresar de secundaria. Costo de inscripción: S/ 400."
+     },
+     {
+      "titulo": "Premios de Excelencia",
+      "dirigidoA": "Los dos primeros puestos de su promoción escolar (egresados desde 2025).",
+      "vacantes": "3 vacantes en Ing. Informática (Admisión 2027-I)",
+      "descripcion": "Modalidad para estudiantes con el mejor orden de mérito de los cinco grados de secundaria. Costo de inscripción: S/ 400."
+     },
+     {
+      "titulo": "Personas con Discapacidad",
+      "dirigidoA": "Postulantes con discapacidad certificada.",
+      "vacantes": "2 vacantes en Ing. Informática (Admisión 2027-I)",
+      "descripcion": "Modalidad inclusiva; requiere certificado de discapacidad emitido por una institución prestadora de salud. Costo de inscripción: S/ 400."
+     }
+    ],
+    "infoUtil": [
+     {
+      "titulo": "Requisitos",
+      "detalle": "Comunes a la mayoría de modalidades: foto pasaporte a color, DNI o carné de extranjería (anverso y reverso) y declaración jurada de veracidad, además del documento propio de cada modalidad (constancia de estudios, certificado de discapacidad, título profesional, etc.) y el comprobante de pago correspondiente."
+     },
+     {
+      "titulo": "Fechas (Admisión 2027-I)",
+      "detalle": "Inscripción virtual (Ordinario y Quinto de Secundaria): 15 de junio al 08 de agosto de 2026. Examen presencial: 22 y 23 de agosto de 2026, según área. CEPUNT-I: sumativos el 24 de mayo, 28 de junio y 02 de agosto de 2026."
+     },
+     {
+      "titulo": "Costos de inscripción",
+      "detalle": "Examen Ordinario, Quinto de Secundaria, Premios de Excelencia, Discapacidad, Deportistas y Víctimas de la Violencia: S/ 400. Traslado interno: S/ 280. Traslado externo: S/ 540. Segunda profesión: S/ 1,000. Acreditación de ingresantes: S/ 50 (+S/ 400 adicional para CEPUNT)."
+     }
+    ],
+    "portal": {
+     "label": "Portal de Admisión UNT",
+     "url": "https://www.admisionunt.info/carreraDetalle/27"
+    }
+   },
+   "contacto": {
+    "informacion": {
+     "direccion": "Av. Juan Pablo II S/N, Ciudad Universitaria, Facultad de Ciencias Físicas y Matemáticas, Trujillo - La Libertad, Perú",
+     "telefonos": [
+      "(00) 000-0000 Anexo: 000"
+     ],
+     "correo": "informatica@unitru.edu.pe",
+     "horarioAtencion": "Lunes a Viernes: 00:00 a 00:00 hrs",
+     "mapaEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.8639416386454!2d-79.04060262392989!3d-8.115333091913945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d9fb3467261%3A0x752547ad9a204df6!2sUniversidad%20Nacional%20de%20Trujillo%20(UNT)!5e0!3m2!1ses!2spe!4v1783007550403!5m2!1ses!2spe",
+     "mapaTitulo": "Universidad Nacional de Trujillo (UNT)"
+    },
+    "redes": {
+     "facebook": "https://www.facebook.com/profile.php?id=61569647381199",
+     "instagram": "#",
+     "youtube": "#",
+     "twitter": "#"
+    }
+   },
+   "comites": {
+    "items": [
+     {
+      "id": "calidad",
+      "titulo": "Comité de **Calidad**",
+      "descripcion": "Autoevaluación y acreditación de la calidad del programa."
+     },
+     {
+      "id": "curriculo",
+      "titulo": "Comité Técnico de **Currículo**"
+     },
+     {
+      "id": "tutoria",
+      "titulo": "Comité de **Tutoría y Consejería**"
+     },
+     {
+      "id": "egresado",
+      "titulo": "Comité de **Seguimiento al Egresado**"
+     },
+     {
+      "id": "investigacion",
+      "titulo": "Comité de **Investigación**"
+     },
+     {
+      "id": "responsabilidad",
+      "titulo": "Comité de **Responsabilidad Social**"
+     }
+    ]
+   },
+   "paginas": {
+    "organizacion/administrativos": false,
+    "academico/laboratorios": false,
+    "academico/responsabilidad-social": false,
+    "admision/guia": false,
+    "admision/resoluciones": false
+   }
+  }
+ },
+ "docentes": [
+  {
+   "nombre": "José Antonio Rodríguez Melquiades",
+   "grado": "Dr.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Algoritmos, Complejidad y Lenguajes de Programación",
+   "especialidades": [
+    "Algoritmos, complejidad y lenguajes de programación",
+    "Optimización combinatoria"
+   ],
+   "investigador": true,
+   "categoriaInvestigacion": "RENACYT · Nivel VI"
+  },
+  {
+   "nombre": "José Gabriel Cruz Silva",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Arquitectura y Organización de Computadoras",
+   "especialidades": [
+    "Arquitectura y organización de computadoras"
+   ],
+   "investigador": false
+  },
+  {
+   "nombre": "Yenny Milagritos Sifuentes Díaz",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Ingeniería de Software",
+   "especialidades": [
+    "Ingeniería de Software",
+    "Lenguajes de Programación",
+    "Simulación"
+   ],
+   "investigador": false
+  },
+  {
+   "nombre": "Iris Áurea Cruz Florián",
+   "grado": "Ing.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Ingeniería de Software",
+   "especialidades": [
+    "Ingeniería de Software",
+    "Lenguajes de Programación",
+    "Optimización Combinatoria"
+   ],
+   "investigador": false
+  },
+  {
+   "nombre": "Liz Sofía Raymunda Pedro Huamán",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Sistemas Inteligentes",
+   "especialidades": [
+    "Sistemas Inteligentes",
+    "Ingeniería de software"
+   ],
+   "investigador": false
+  },
+  {
+   "nombre": "Carlos Enrique Castillo Diestra",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Ingeniería de Software",
+   "especialidades": [
+    "Ingeniería de Software",
+    "Procesadores de Lenguajes",
+    "Auditoría Informática"
+   ],
+   "investigador": false
+  },
+  {
+   "nombre": "Jorge Luis Alvarado Ramos",
+   "grado": "Ing.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "Jorge Luis Gutiérrez Gutiérrez",
+   "grado": "Dr.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Director del Departamento Académico de Informática",
+   "investigador": true,
+   "categoriaInvestigacion": "RENACYT · Nivel VI"
+  },
+  {
+   "nombre": "Edwin Ricardo Mendoza Torres",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Director de la Escuela Profesional de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "Christian Araujo González",
+   "grado": "Ing.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "Ricardo Martín Guevara Ruíz",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "Anthony Junior Gómez Morales",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "Jorge David Bravo Escalante",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "José Andrés Díaz Pulido",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "José Luis Peralta Luján",
+   "grado": "Mg.",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": false
+  },
+  {
+   "nombre": "Wilmer Aufredy Apaza Chávez",
+   "grado": "",
+   "departamento": "Departamento Académico de Informática",
+   "cursoPrincipal": "Departamento de Informática",
+   "investigador": true,
+   "categoriaInvestigacion": "RENACYT · Nivel VII",
+   "condicion": "Contratado"
+  }
+ ],
+ "plan": {
+  "anio": 2018,
+  "version": "1.0",
+  "nombre": "Plan de estudios 2018",
+  "cursos": [
+   {
+    "codigo": "13024",
+    "nombre": "Desarrollo Personal",
+    "area": "general",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 1,
+    "electivo": false,
+    "descripcion": "Herramientas de autoconocimiento, inteligencia emocional y proyecto de vida para la etapa universitaria.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13029",
+    "nombre": "Lectura Crítica y Redacción de Textos Académicos",
+    "area": "general",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 1,
+    "electivo": false,
+    "descripcion": "Comprensión lectora y producción de textos académicos con rigor gramatical y argumentativo.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13027",
+    "nombre": "Física General",
+    "area": "general",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 1,
+    "electivo": false,
+    "descripcion": "Fundamentos de mecánica clásica y magnitudes físicas aplicadas a problemas de ingeniería.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13021",
+    "nombre": "Algoritmos y Programación",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 1,
+    "electivo": false,
+    "descripcion": "Fundamentos de lógica de programación, algoritmos y su implementación en un lenguaje de programación.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13023",
+    "nombre": "Desarrollo del Pensamiento Lógico Matemático",
+    "area": "general",
+    "creditos": 3,
+    "horasTeoria": 1,
+    "horasPractica": 4,
+    "ciclo": 1,
+    "electivo": false,
+    "descripcion": "Razonamiento lógico-matemático aplicado a la resolución de problemas.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13028",
+    "nombre": "Introducción al Análisis Matemático",
+    "area": "general",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 1,
+    "electivo": false,
+    "descripcion": "Funciones, límites y bases del cálculo diferencial como preparación al análisis matemático.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13031",
+    "nombre": "Taller de Liderazgo y Trabajo en Equipo",
+    "area": "general",
+    "creditos": 1,
+    "horasTeoria": 0,
+    "horasPractica": 2,
+    "ciclo": 1,
+    "electivo": false,
+    "descripcion": "Habilidades blandas de liderazgo, comunicación y trabajo colaborativo en equipo.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13040",
+    "nombre": "Ética, Convivencia Humana y Ciudadanía",
+    "area": "general",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 2,
+    "electivo": false,
+    "descripcion": "Principios éticos, convivencia democrática y ejercicio de la ciudadanía.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13043",
+    "nombre": "Sociedad, Cultura y Ecología",
+    "area": "general",
+    "creditos": 3,
+    "horasTeoria": 1,
+    "horasPractica": 4,
+    "ciclo": 2,
+    "electivo": false,
+    "descripcion": "Relación entre sociedad, cultura y medio ambiente desde una mirada crítica y sostenible.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13036",
+    "nombre": "Cultura Investigativa y Pensamiento Crítico",
+    "area": "general",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 2,
+    "electivo": false,
+    "descripcion": "Bases del método científico y del pensamiento crítico aplicados a la investigación.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13039",
+    "nombre": "Estructura de Datos",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 2,
+    "electivo": false,
+    "descripcion": "Estructuras de datos lineales y no lineales, y su implementación eficiente.",
+    "requisitos": [
+     "13021"
+    ]
+   },
+   {
+    "codigo": "13038",
+    "nombre": "Estadística General",
+    "area": "general",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 2,
+    "electivo": false,
+    "descripcion": "Estadística descriptiva e inferencial aplicada al análisis de datos.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13034",
+    "nombre": "Análisis Matemático",
+    "area": "general",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 2,
+    "electivo": false,
+    "descripcion": "Cálculo diferencial e integral de una variable.",
+    "requisitos": [
+     "13028"
+    ]
+   },
+   {
+    "codigo": "13046",
+    "nombre": "Taller de Manejo de TIC",
+    "area": "general",
+    "creditos": 1,
+    "horasTeoria": 0,
+    "horasPractica": 2,
+    "ciclo": 2,
+    "electivo": false,
+    "descripcion": "Uso de herramientas ofimáticas y tecnologías de información y comunicación para el trabajo académico.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13629",
+    "nombre": "Geometría Analítica",
+    "area": "especifico",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 3,
+    "electivo": false,
+    "descripcion": "Geometría analítica en el plano y el espacio como herramienta para la computación gráfica.",
+    "requisitos": [
+     "13034"
+    ]
+   },
+   {
+    "codigo": "13630",
+    "nombre": "Paradigmas de Lenguajes de Programación",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 3,
+    "electivo": false,
+    "descripcion": "Paradigmas de programación (estructurado, funcional, orientado a objetos) y su aplicación.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13631",
+    "nombre": "Estrategias Algorítmicas",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 3,
+    "electivo": false,
+    "descripcion": "Técnicas de diseño de algoritmos: divide y vencerás, voraz, programación dinámica y backtracking.",
+    "requisitos": [
+     "13039"
+    ]
+   },
+   {
+    "codigo": "13632",
+    "nombre": "Matemática Discreta",
+    "area": "especifico",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 3,
+    "electivo": false,
+    "descripcion": "Lógica, teoría de conjuntos, combinatoria y teoría de grafos aplicadas a la computación.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13633",
+    "nombre": "Física para Ciencia de la Computación",
+    "area": "especifico",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 3,
+    "electivo": false,
+    "descripcion": "Fundamentos de física aplicados al diseño y funcionamiento de sistemas computacionales.",
+    "requisitos": [
+     "13027"
+    ]
+   },
+   {
+    "codigo": "13634",
+    "nombre": "Análisis Numérico",
+    "area": "especifico",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 3,
+    "electivo": false,
+    "descripcion": "Métodos numéricos para la resolución aproximada de problemas matemáticos mediante computadora.",
+    "requisitos": [
+     "13034"
+    ]
+   },
+   {
+    "codigo": "13635",
+    "nombre": "Computación Gráfica",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 4,
+    "electivo": false,
+    "descripcion": "Fundamentos de gráficos por computadora: modelado, transformaciones y renderizado 2D/3D.",
+    "requisitos": [
+     "13629",
+     "13039"
+    ]
+   },
+   {
+    "codigo": "13636",
+    "nombre": "Organización de Archivos",
+    "area": "especialidad",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 4,
+    "electivo": false,
+    "descripcion": "Métodos de organización, acceso y gestión de archivos como base de datos.",
+    "requisitos": [
+     "13039"
+    ]
+   },
+   {
+    "codigo": "13637",
+    "nombre": "Algoritmos y Complejidad",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 4,
+    "electivo": false,
+    "descripcion": "Análisis de complejidad computacional y clasificación de problemas algorítmicos.",
+    "requisitos": [
+     "13631",
+     "13632"
+    ]
+   },
+   {
+    "codigo": "13638",
+    "nombre": "Lenguajes Formales y Autómatas",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 4,
+    "electivo": false,
+    "descripcion": "Gramáticas formales, autómatas finitos y su relación con los lenguajes de programación.",
+    "requisitos": [
+     "13632"
+    ]
+   },
+   {
+    "codigo": "13639",
+    "nombre": "Electrónica para Computación",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 4,
+    "electivo": false,
+    "descripcion": "Fundamentos de electrónica digital aplicados al diseño de sistemas computacionales.",
+    "requisitos": [
+     "13633"
+    ]
+   },
+   {
+    "codigo": "13640",
+    "nombre": "Innovación y Emprendimiento",
+    "area": "especialidad",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 4,
+    "electivo": false,
+    "descripcion": "Metodologías de innovación y emprendimiento tecnológico para la creación de soluciones informáticas.",
+    "requisitos": []
+   },
+   {
+    "codigo": "13641",
+    "nombre": "Base de Datos I",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 5,
+    "electivo": false,
+    "descripcion": "Modelado, diseño relacional y consultas SQL en bases de datos.",
+    "requisitos": [
+     "13636"
+    ]
+   },
+   {
+    "codigo": "13642",
+    "nombre": "Ingeniería de Software I",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 5,
+    "electivo": false,
+    "descripcion": "Fundamentos del ciclo de vida del software: análisis, diseño y modelado de requerimientos.",
+    "requisitos": [
+     "13630"
+    ]
+   },
+   {
+    "codigo": "13643",
+    "nombre": "Inteligencia Artificial I",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 5,
+    "electivo": false,
+    "descripcion": "Fundamentos de inteligencia artificial: búsqueda, representación del conocimiento y agentes.",
+    "requisitos": [
+     "13637"
+    ]
+   },
+   {
+    "codigo": "13644",
+    "nombre": "Compiladores",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 5,
+    "electivo": false,
+    "descripcion": "Fases de construcción de un compilador: análisis léxico, sintáctico y semántico.",
+    "requisitos": [
+     "13638"
+    ]
+   },
+   {
+    "codigo": "13645",
+    "nombre": "Técnicas Digitales para Computación",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 5,
+    "electivo": false,
+    "descripcion": "Diseño de circuitos digitales aplicados a la arquitectura de computadoras.",
+    "requisitos": [
+     "13639"
+    ]
+   },
+   {
+    "codigo": "13646",
+    "nombre": "Metodología de la Investigación Científica",
+    "area": "especialidad",
+    "creditos": 2,
+    "horasTeoria": 2,
+    "horasPractica": 0,
+    "ciclo": 5,
+    "electivo": false,
+    "descripcion": "Proceso y diseño de investigación científica aplicados a proyectos en informática.",
+    "requisitos": []
+   },
+   {
+    "codigo": "14068",
+    "nombre": "Computación Gráfica Avanzada",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 6,
+    "electivo": false,
+    "descripcion": "Técnicas avanzadas de renderizado, iluminación y animación por computadora.",
+    "requisitos": [
+     "13635"
+    ]
+   },
+   {
+    "codigo": "14069",
+    "nombre": "Base de Datos II",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 6,
+    "electivo": false,
+    "descripcion": "Optimización, transacciones, concurrencia y administración avanzada de bases de datos.",
+    "requisitos": [
+     "13641"
+    ]
+   },
+   {
+    "codigo": "14070",
+    "nombre": "Ingeniería de Software II",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 6,
+    "electivo": false,
+    "descripcion": "Patrones de diseño, arquitectura de software y prácticas de construcción de sistemas.",
+    "requisitos": [
+     "13642"
+    ]
+   },
+   {
+    "codigo": "14071",
+    "nombre": "Inteligencia Artificial II",
+    "area": "especialidad",
+    "creditos": 2,
+    "horasTeoria": 0,
+    "horasPractica": 4,
+    "ciclo": 6,
+    "electivo": false,
+    "descripcion": "Aprendizaje automático y modelos de aprendizaje supervisado y no supervisado.",
+    "requisitos": [
+     "13643"
+    ]
+   },
+   {
+    "codigo": "14072",
+    "nombre": "Comunicación de Datos",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 6,
+    "electivo": false,
+    "descripcion": "Fundamentos de transmisión de datos y protocolos de comunicación.",
+    "requisitos": [
+     "13645"
+    ]
+   },
+   {
+    "codigo": "14073",
+    "nombre": "Arquitectura y Organización de Computadoras",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 6,
+    "electivo": false,
+    "descripcion": "Organización interna del hardware: procesador, memoria y buses del sistema.",
+    "requisitos": [
+     "13645"
+    ]
+   },
+   {
+    "codigo": "14074",
+    "nombre": "Base de Datos Avanzada",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 7,
+    "electivo": false,
+    "descripcion": "Bases de datos distribuidas, NoSQL y almacenamiento a gran escala.",
+    "requisitos": [
+     "14069"
+    ]
+   },
+   {
+    "codigo": "14075",
+    "nombre": "Desarrollo de Software",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 7,
+    "electivo": false,
+    "descripcion": "Construcción de aplicaciones de software siguiendo buenas prácticas de ingeniería.",
+    "requisitos": [
+     "14070"
+    ]
+   },
+   {
+    "codigo": "14076",
+    "nombre": "Percepción y Visión por Computadora",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 7,
+    "electivo": false,
+    "descripcion": "Procesamiento digital de imágenes y técnicas de visión artificial.",
+    "requisitos": [
+     "14071"
+    ]
+   },
+   {
+    "codigo": "14077",
+    "nombre": "Redes de Computadoras I",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 7,
+    "electivo": false,
+    "descripcion": "Modelo OSI/TCP-IP, direccionamiento y fundamentos de redes de computadoras.",
+    "requisitos": [
+     "14072"
+    ]
+   },
+   {
+    "codigo": "14078",
+    "nombre": "Sistemas Operativos I",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 7,
+    "electivo": false,
+    "descripcion": "Gestión de procesos, memoria y concurrencia en sistemas operativos.",
+    "requisitos": [
+     "14073"
+    ]
+   },
+   {
+    "codigo": "14079",
+    "nombre": "Gestión de Proyectos Informáticos",
+    "area": "especialidad",
+    "creditos": 2,
+    "horasTeoria": 0,
+    "horasPractica": 4,
+    "ciclo": 7,
+    "electivo": false,
+    "descripcion": "Planificación, ejecución y control de proyectos de tecnologías de la información.",
+    "requisitos": [
+     "14070"
+    ]
+   },
+   {
+    "codigo": "14080",
+    "nombre": "Robótica",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 8,
+    "electivo": false,
+    "descripcion": "Fundamentos de robótica: cinemática, sensórica y control de robots.",
+    "requisitos": [
+     "14071"
+    ]
+   },
+   {
+    "codigo": "14081",
+    "nombre": "Redes de Computadoras II",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 8,
+    "electivo": false,
+    "descripcion": "Enrutamiento, conmutación y administración avanzada de redes.",
+    "requisitos": [
+     "14077"
+    ]
+   },
+   {
+    "codigo": "14082",
+    "nombre": "Sistemas Operativos II",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 8,
+    "electivo": false,
+    "descripcion": "Sistemas de archivos, entrada/salida y administración avanzada de sistemas operativos.",
+    "requisitos": [
+     "14078"
+    ]
+   },
+   {
+    "codigo": "14083",
+    "nombre": "Prácticas Pre-Profesionales",
+    "area": "especialidad",
+    "creditos": 10,
+    "horasTeoria": 1,
+    "horasPractica": 18,
+    "ciclo": 8,
+    "electivo": false,
+    "descripcion": "Experiencia práctica en organizaciones aplicando los conocimientos adquiridos hasta el ciclo VI.",
+    "requisitos": []
+   },
+   {
+    "codigo": "14084",
+    "nombre": "Interacción Humano-Computador",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 9,
+    "electivo": false,
+    "descripcion": "Principios de diseño de experiencia e interfaz de usuario centrados en la persona.",
+    "requisitos": [
+     "14070"
+    ]
+   },
+   {
+    "codigo": "14085",
+    "nombre": "Tópicos en Base de Datos",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 9,
+    "electivo": false,
+    "descripcion": "Temas avanzados y de actualidad en el diseño y administración de bases de datos.",
+    "requisitos": [
+     "14069"
+    ]
+   },
+   {
+    "codigo": "INF34",
+    "nombre": "Tópicos en Ingeniería de Software",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 9,
+    "electivo": false,
+    "descripcion": "Temas avanzados y de actualidad en metodologías y prácticas de ingeniería de software.",
+    "requisitos": [
+     "14070"
+    ]
+   },
+   {
+    "codigo": "14087",
+    "nombre": "Ingeniería de Software Avanzada",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 9,
+    "electivo": false,
+    "descripcion": "Arquitecturas de software modernas y desarrollo de sistemas de gran escala.",
+    "requisitos": [
+     "14070"
+    ]
+   },
+   {
+    "codigo": "14088",
+    "nombre": "Seguridad Informática",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 9,
+    "electivo": false,
+    "descripcion": "Principios de ciberseguridad, criptografía y protección de sistemas de información.",
+    "requisitos": [
+     "14081"
+    ]
+   },
+   {
+    "codigo": "14089",
+    "nombre": "Proyecto de Tesis",
+    "area": "especialidad",
+    "creditos": 2,
+    "horasTeoria": 1,
+    "horasPractica": 2,
+    "ciclo": 9,
+    "electivo": false,
+    "descripcion": "Formulación del proyecto de investigación para la tesis de titulación.",
+    "requisitos": []
+   },
+   {
+    "codigo": "14090",
+    "nombre": "Tópicos en Tecnologías Inmersivas",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 10,
+    "electivo": false,
+    "descripcion": "Realidad virtual, realidad aumentada y otras tecnologías inmersivas emergentes.",
+    "requisitos": [
+     "14084"
+    ]
+   },
+   {
+    "codigo": "14091",
+    "nombre": "Sistemas de Información",
+    "area": "especialidad",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 10,
+    "electivo": false,
+    "descripcion": "Análisis, diseño e implementación integral de sistemas de información organizacionales.",
+    "requisitos": [
+     "14074",
+     "14087"
+    ]
+   },
+   {
+    "codigo": "14092",
+    "nombre": "Ética para Profesionales en Informática",
+    "area": "especialidad",
+    "creditos": 3,
+    "horasTeoria": 2,
+    "horasPractica": 2,
+    "ciclo": 10,
+    "electivo": false,
+    "descripcion": "Deontología profesional, responsabilidad social y ética aplicada a la informática.",
+    "requisitos": [
+     "13040"
+    ]
+   },
+   {
+    "codigo": "14093",
+    "nombre": "Proyecto de Competencia",
+    "area": "especialidad",
+    "creditos": 2,
+    "horasTeoria": 0,
+    "horasPractica": 4,
+    "ciclo": 10,
+    "electivo": false,
+    "descripcion": "Proyecto final en el área de competencia elegida por el estudiante.",
+    "requisitos": []
+   },
+   {
+    "codigo": "14094",
+    "nombre": "Proyecto Integrador",
+    "area": "especialidad",
+    "creditos": 4,
+    "horasTeoria": 2,
+    "horasPractica": 4,
+    "ciclo": 10,
+    "electivo": false,
+    "descripcion": "Proyecto que integra los conocimientos de redes, gestión de proyectos, innovación y desarrollo de software.",
+    "requisitos": [
+     "14081",
+     "14079",
+     "13640",
+     "14075"
+    ]
+   },
+   {
+    "codigo": "INF43",
+    "nombre": "Tesis",
+    "area": "especialidad",
+    "creditos": 1,
+    "horasTeoria": 0,
+    "horasPractica": 2,
+    "ciclo": 10,
+    "electivo": false,
+    "descripcion": "Desarrollo, sustentación y culminación de la tesis de titulación.",
+    "requisitos": [
+     "14089"
+    ]
+   }
+  ]
+ }
+}

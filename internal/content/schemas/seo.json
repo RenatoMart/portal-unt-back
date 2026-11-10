@@ -1,0 +1,22 @@
+{
+ "type": "object",
+ "title": "SEO",
+ "properties": {
+  "title": {
+   "type": "string",
+   "title": "Título"
+  },
+  "description": {
+   "type": "string",
+   "title": "Descripción",
+   "x-ui": "textarea"
+  },
+  "lang": {
+   "type": "string",
+   "title": "Idioma"
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Título, descripción e idioma para buscadores.",
+ "x-orden": 3
+}

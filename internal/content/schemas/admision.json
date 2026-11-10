@@ -1,0 +1,75 @@
+{
+ "type": "object",
+ "title": "Admisión",
+ "properties": {
+  "modalidades": {
+   "type": "array",
+   "title": "Modalidades",
+   "items": {
+    "type": "object",
+    "title": "Modalidad",
+    "properties": {
+     "titulo": {
+      "type": "string",
+      "title": "Título"
+     },
+     "dirigidoA": {
+      "type": "string",
+      "title": "Dirigida a"
+     },
+     "vacantes": {
+      "type": "string",
+      "title": "Vacantes"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  },
+  "infoUtil": {
+   "type": "array",
+   "title": "Información útil",
+   "items": {
+    "type": "object",
+    "title": "Ítem",
+    "properties": {
+     "titulo": {
+      "type": "string",
+      "title": "Título"
+     },
+     "detalle": {
+      "type": "string",
+      "title": "Detalle",
+      "x-ui": "textarea"
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  },
+  "portal": {
+   "type": "object",
+   "title": "Portal",
+   "properties": {
+    "label": {
+     "type": "string",
+     "title": "Texto del botón"
+    },
+    "url": {
+     "type": "string",
+     "title": "URL"
+    }
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Modalidades, información útil y portal de admisión.",
+ "x-orden": 11
+}

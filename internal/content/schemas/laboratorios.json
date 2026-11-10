@@ -1,0 +1,74 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "title": "Laboratorios",
+ "description": "Laboratorios y talleres de la escuela: fotos de la portada y la lista de ambientes.",
+ "x-orden": 15,
+ "properties": {
+  "fotos": {
+   "type": "array",
+   "title": "Fotos de la portada (se muestran en carrusel)",
+   "items": {
+    "type": "object",
+    "title": "Foto",
+    "properties": {
+     "imagen": {
+      "type": "string",
+      "title": "Imagen",
+      "x-ui": "media"
+     },
+     "alt": {
+      "type": "string",
+      "title": "Descripción de la foto (para personas con lector de pantalla)"
+     },
+     "posicion": {
+      "type": "string",
+      "title": "Encuadre (p. ej. 50% 35%)"
+     }
+    },
+    "required": [
+     "imagen"
+    ]
+   }
+  },
+  "pie": {
+   "type": "string",
+   "title": "Pie de foto de la portada"
+  },
+  "items": {
+   "type": "array",
+   "title": "Laboratorios y talleres",
+   "items": {
+    "type": "object",
+    "title": "Ambiente",
+    "properties": {
+     "nombre": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "tipo": {
+      "type": "string",
+      "title": "Tipo",
+      "enum": [
+       "Laboratorio",
+       "Taller"
+      ]
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción (qué se hace, equipamiento)",
+      "x-ui": "textarea"
+     },
+     "imagen": {
+      "type": "string",
+      "title": "Foto (opcional)",
+      "x-ui": "media"
+     }
+    },
+    "required": [
+     "nombre"
+    ]
+   }
+  }
+ }
+}

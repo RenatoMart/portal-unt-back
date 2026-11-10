@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply bg-gray-50 font-sans text-ink antialiased; accent-color: #12377B; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid #E6AD09; outline-offset: 2px; }
+
+  /* Superficies del navegador que también llevan la marca */
+  ::selection { background: rgb(230 173 9 / 0.35); color: #1E1A17; }
+  input, textarea, select { caret-color: #12377B; }
+  * { scrollbar-width: thin; scrollbar-color: #D1D5DB transparent; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  /* Entrada de pantalla: breve y sin esperar (150–250 ms) */
+  .anim-entrada { animation: entrada 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .anim-emerge { animation: emerge 0.18s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  /* Esqueleto de carga */
+  .esqueleto { position: relative; overflow: hidden; background: #F3F4F6; border-radius: 0.5rem; }
+  .esqueleto::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
+    animation: brillo 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes entrada { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes emerge { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes brillo { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,161 @@
+{
+ "type": "object",
+ "title": "Navegación",
+ "properties": {
+  "menu": {
+   "type": "array",
+   "title": "Menú principal",
+   "items": {
+    "type": "object",
+    "title": "Sección",
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "path": {
+      "type": "string",
+      "title": "Ruta"
+     },
+     "groups": {
+      "type": "array",
+      "title": "Grupos",
+      "items": {
+       "type": "object",
+       "title": "Grupo",
+       "properties": {
+        "label": {
+         "type": "string",
+         "title": "Título del grupo"
+        },
+        "items": {
+         "type": "array",
+         "title": "Entradas",
+         "items": {
+          "type": "object",
+          "title": "Entrada de menú",
+          "properties": {
+           "name": {
+            "type": "string",
+            "title": "Etiqueta"
+           },
+           "path": {
+            "type": "string",
+            "title": "Ruta"
+           },
+           "external": {
+            "type": "boolean",
+            "title": "Enlace externo"
+           },
+           "navAs": {
+            "type": "array",
+            "title": "Etiquetas con ancla",
+            "items": {
+             "type": "object",
+             "title": "Etiqueta",
+             "properties": {
+              "name": {
+               "type": "string",
+               "title": "Etiqueta"
+              },
+              "path": {
+               "type": "string",
+               "title": "Ruta con #ancla"
+              }
+             },
+             "required": [
+              "name",
+              "path"
+             ]
+            }
+           }
+          },
+          "required": [
+           "name",
+           "path"
+          ]
+         }
+        }
+       },
+       "required": [
+        "label"
+       ]
+      }
+     }
+    },
+    "required": [
+     "name",
+     "path"
+    ]
+   }
+  },
+  "admision": {
+   "type": "array",
+   "title": "Panel de admisión",
+   "items": {
+    "type": "object",
+    "title": "Grupo",
+    "properties": {
+     "label": {
+      "type": "string",
+      "title": "Título del grupo"
+     },
+     "items": {
+      "type": "array",
+      "title": "Entradas",
+      "items": {
+       "type": "object",
+       "title": "Entrada de menú",
+       "properties": {
+        "name": {
+         "type": "string",
+         "title": "Etiqueta"
+        },
+        "path": {
+         "type": "string",
+         "title": "Ruta"
+        },
+        "external": {
+         "type": "boolean",
+         "title": "Enlace externo"
+        },
+        "navAs": {
+         "type": "array",
+         "title": "Etiquetas con ancla",
+         "items": {
+          "type": "object",
+          "title": "Etiqueta",
+          "properties": {
+           "name": {
+            "type": "string",
+            "title": "Etiqueta"
+           },
+           "path": {
+            "type": "string",
+            "title": "Ruta con #ancla"
+           }
+          },
+          "required": [
+           "name",
+           "path"
+          ]
+         }
+        }
+       },
+       "required": [
+        "name",
+        "path"
+       ]
+      }
+     }
+    },
+    "required": [
+     "label"
+    ]
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Menú principal y panel lateral de admisión (solo etiquetas y estructura; las rutas las define el sitio).",
+ "x-orden": 4
+}

@@ -1,0 +1,70 @@
+{
+ "type": "object",
+ "title": "Contacto",
+ "properties": {
+  "informacion": {
+   "type": "object",
+   "title": "Información",
+   "properties": {
+    "direccion": {
+     "type": "string",
+     "title": "Dirección",
+     "x-ui": "textarea"
+    },
+    "telefonos": {
+     "type": "array",
+     "title": "Teléfonos",
+     "items": {
+      "type": "string",
+      "title": "Texto"
+     }
+    },
+    "correo": {
+     "type": "string",
+     "title": "Correo"
+    },
+    "horarioAtencion": {
+     "type": "string",
+     "title": "Horario de atención"
+    },
+    "mapaEmbedUrl": {
+     "type": "string",
+     "title": "URL del mapa (embed)"
+    },
+    "mapaTitulo": {
+     "type": "string",
+     "title": "Título del mapa"
+    }
+   }
+  },
+  "redes": {
+   "type": "object",
+   "title": "Redes sociales",
+   "properties": {
+    "facebook": {
+     "type": "string",
+     "title": "Facebook"
+    },
+    "instagram": {
+     "type": "string",
+     "title": "Instagram"
+    },
+    "youtube": {
+     "type": "string",
+     "title": "YouTube"
+    },
+    "twitter": {
+     "type": "string",
+     "title": "X / Twitter"
+    },
+    "tiktok": {
+     "type": "string",
+     "title": "TikTok"
+    }
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Dirección, teléfonos, correo, horario, mapa y redes sociales.",
+ "x-orden": 12
+}

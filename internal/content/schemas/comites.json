@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "title": "Comités",
+ "description": "Comités de la escuela con sus integrantes. Un comité sin integrantes se muestra como «en construcción».",
+ "x-orden": 13,
+ "properties": {
+  "items": {
+   "type": "array",
+   "title": "Comités",
+   "items": {
+    "type": "object",
+    "title": "Comité",
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Identificador (ancla del menú)"
+     },
+     "titulo": {
+      "type": "string",
+      "title": "Nombre del comité"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "resolucion": {
+      "type": "string",
+      "title": "Resolución que lo conforma (opcional)"
+     },
+     "miembros": {
+      "type": "array",
+      "title": "Integrantes",
+      "items": {
+       "type": "object",
+       "title": "Integrante",
+       "properties": {
+        "nombre": {
+         "type": "string",
+         "title": "Nombre completo"
+        },
+        "rol": {
+         "type": "string",
+         "title": "Cargo en el comité",
+         "enum": [
+          "Presidente",
+          "Presidenta",
+          "Responsable",
+          "Secretario",
+          "Secretaria",
+          "Miembro",
+          "Estudiante"
+         ]
+        },
+        "grado": {
+         "type": "string",
+         "title": "Grado (Dr., Dra., Mg., Ing.…; vacío si es estudiante)"
+        }
+       },
+       "required": [
+        "nombre"
+       ]
+      }
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "type": "object",
+ "title": "Páginas visibles",
+ "additionalProperties": {
+  "type": "boolean",
+  "title": "Visible"
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Activa o desactiva secciones sin contenido (false = muestra «en construcción»).",
+ "x-orden": 99
+}

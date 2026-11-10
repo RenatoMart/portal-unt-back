@@ -1,0 +1,173 @@
+{
+ "type": "object",
+ "title": "Autoridades",
+ "properties": {
+  "director": {
+   "type": "object",
+   "title": "Persona",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "title": "Nombre"
+    },
+    "cargo": {
+     "type": "string",
+     "title": "Cargo"
+    },
+    "correo": {
+     "type": "string",
+     "title": "Correo"
+    },
+    "bio": {
+     "type": "string",
+     "title": "Reseña",
+     "x-ui": "textarea"
+    },
+    "foto": {
+     "type": "string",
+     "title": "Foto",
+     "x-ui": "media"
+    },
+    "formacion": {
+     "type": "array",
+     "title": "Formación académica (un grado o título por línea)",
+     "items": {
+      "type": "string",
+      "title": "Grado o título"
+     }
+    },
+    "fotoPosicion": {
+     "type": "string",
+     "title": "Encuadre de la foto (p. ej. 50% 20%)"
+    }
+   },
+   "required": [
+    "nombre"
+   ]
+  },
+  "directorDepartamento": {
+   "type": "object",
+   "title": "Persona",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "title": "Nombre"
+    },
+    "cargo": {
+     "type": "string",
+     "title": "Cargo"
+    },
+    "correo": {
+     "type": "string",
+     "title": "Correo"
+    },
+    "bio": {
+     "type": "string",
+     "title": "Reseña",
+     "x-ui": "textarea"
+    },
+    "foto": {
+     "type": "string",
+     "title": "Foto",
+     "x-ui": "media"
+    },
+    "formacion": {
+     "type": "array",
+     "title": "Formación académica (un grado o título por línea)",
+     "items": {
+      "type": "string",
+      "title": "Grado o título"
+     }
+    },
+    "fotoPosicion": {
+     "type": "string",
+     "title": "Encuadre de la foto (p. ej. 50% 20%)"
+    }
+   },
+   "required": [
+    "nombre"
+   ]
+  },
+  "decano": {
+   "type": "object",
+   "title": "Decano",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "title": "Nombre"
+    },
+    "cargo": {
+     "type": "string",
+     "title": "Cargo"
+    },
+    "facultad": {
+     "type": "string",
+     "title": "Facultad"
+    }
+   }
+  },
+  "coordinadores": {
+   "type": "array",
+   "title": "Coordinaciones",
+   "items": {
+    "type": "object",
+    "title": "Coordinador",
+    "properties": {
+     "nombre": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "cargo": {
+      "type": "string",
+      "title": "Cargo"
+     },
+     "correo": {
+      "type": "string",
+      "title": "Correo"
+     }
+    },
+    "required": [
+     "nombre"
+    ]
+   }
+  },
+  "organigrama": {
+   "type": "object",
+   "title": "Organigrama",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "title": "Nombre"
+    },
+    "cargo": {
+     "type": "string",
+     "title": "Cargo"
+    },
+    "hijos": {
+     "type": "array",
+     "title": "Unidades",
+     "items": {
+      "type": "object",
+      "title": "Unidad",
+      "properties": {
+       "nombre": {
+        "type": "string",
+        "title": "Nombre"
+       },
+       "cargo": {
+        "type": "string",
+        "title": "Cargo"
+       }
+      },
+      "required": [
+       "nombre"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Directores, decano, coordinaciones y organigrama.",
+ "x-orden": 8
+}

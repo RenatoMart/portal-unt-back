@@ -1,0 +1,39 @@
+{
+ "type": "object",
+ "title": "Avisos",
+ "properties": {
+  "items": {
+   "type": "array",
+   "title": "Avisos",
+   "items": {
+    "type": "object",
+    "title": "Aviso",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Número"
+     },
+     "texto": {
+      "type": "string",
+      "title": "Texto",
+      "x-ui": "textarea"
+     },
+     "link": {
+      "type": "string",
+      "title": "Enlace"
+     },
+     "externo": {
+      "type": "boolean",
+      "title": "Enlace externo"
+     }
+    },
+    "required": [
+     "texto"
+    ]
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Banner de avisos en la parte superior. Vacío = no se muestra.",
+ "x-orden": 5
+}

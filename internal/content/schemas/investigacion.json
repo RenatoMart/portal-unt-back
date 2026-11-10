@@ -1,0 +1,269 @@
+{
+ "type": "object",
+ "title": "Investigación y convenios",
+ "properties": {
+  "lineasInvestigacion": {
+   "type": "array",
+   "title": "Líneas de investigación",
+   "items": {
+    "type": "object",
+    "title": "Línea",
+    "properties": {
+     "nombre": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "responsable": {
+      "type": "string",
+      "title": "Responsable"
+     }
+    },
+    "required": [
+     "nombre"
+    ]
+   }
+  },
+  "proyectos": {
+   "type": "array",
+   "title": "Proyectos",
+   "items": {
+    "type": "object",
+    "title": "Proyecto",
+    "properties": {
+     "titulo": {
+      "type": "string",
+      "title": "Título"
+     },
+     "estado": {
+      "type": "string",
+      "title": "Estado"
+     },
+     "año": {
+      "type": "string",
+      "title": "Período"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "investigadores": {
+      "type": "array",
+      "title": "Investigadores",
+      "items": {
+       "type": "string",
+       "title": "Texto"
+      }
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  },
+  "publicaciones": {
+   "type": "array",
+   "title": "Publicaciones",
+   "items": {
+    "type": "object",
+    "title": "Publicación",
+    "properties": {
+     "titulo": {
+      "type": "string",
+      "title": "Título"
+     },
+     "autores": {
+      "type": "string",
+      "title": "Autores"
+     },
+     "año": {
+      "type": "integer",
+      "title": "Año"
+     },
+     "revista": {
+      "type": "string",
+      "title": "Revista"
+     },
+     "url": {
+      "type": "string",
+      "title": "URL"
+     }
+    },
+    "required": [
+     "titulo"
+    ]
+   }
+  },
+  "revistas": {
+   "type": "array",
+   "title": "Revistas",
+   "items": {
+    "type": "object",
+    "title": "Revista",
+    "properties": {
+     "nombre": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "editorial": {
+      "type": "string",
+      "title": "Editorial"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "numeroActual": {
+      "type": "object",
+      "title": "Número actual",
+      "properties": {
+       "titulo": {
+        "type": "string",
+        "title": "Título"
+       },
+       "tema": {
+        "type": "string",
+        "title": "Tema",
+        "x-ui": "textarea"
+       },
+       "articulos": {
+        "type": "array",
+        "title": "Artículos",
+        "items": {
+         "type": "string",
+         "title": "Texto"
+        }
+       }
+      }
+     },
+     "enlaces": {
+      "type": "array",
+      "title": "Enlaces",
+      "items": {
+       "type": "object",
+       "title": "Enlace",
+       "properties": {
+        "etiqueta": {
+         "type": "string",
+         "title": "Texto"
+        },
+        "url": {
+         "type": "string",
+         "title": "URL"
+        }
+       }
+      }
+     },
+     "correo": {
+      "type": "string",
+      "title": "Correo"
+     },
+     "direccion": {
+      "type": "string",
+      "title": "Dirección"
+     }
+    },
+    "required": [
+     "nombre"
+    ]
+   }
+  },
+  "convenios": {
+   "type": "array",
+   "title": "Convenios propios",
+   "items": {
+    "type": "object",
+    "title": "Convenio",
+    "properties": {
+     "institucion": {
+      "type": "string",
+      "title": "Institución"
+     },
+     "tipo": {
+      "type": "string",
+      "title": "Tipo"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripción",
+      "x-ui": "textarea"
+     },
+     "vigencia": {
+      "type": "string",
+      "title": "Vigencia"
+     }
+    },
+    "required": [
+     "institucion"
+    ]
+   }
+  },
+  "conveniosOrni": {
+   "type": "object",
+   "title": "Convenios de la universidad (ORNI)",
+   "properties": {
+    "portal": {
+     "type": "string",
+     "title": "Portal"
+    },
+    "comoSuscribir": {
+     "type": "string",
+     "title": "Cómo suscribir"
+    },
+    "becasYRedes": {
+     "type": "string",
+     "title": "Becas y redes"
+    },
+    "internacionales": {
+     "type": "array",
+     "title": "Internacionales",
+     "items": {
+      "type": "object",
+      "title": "País",
+      "properties": {
+       "pais": {
+        "type": "string",
+        "title": "País"
+       },
+       "url": {
+        "type": "string",
+        "title": "URL"
+       }
+      }
+     }
+    },
+    "nacionales": {
+     "type": "array",
+     "title": "Nacionales",
+     "items": {
+      "type": "object",
+      "title": "Tipo",
+      "properties": {
+       "nombre": {
+        "type": "string",
+        "title": "Nombre"
+       },
+       "descripcion": {
+        "type": "string",
+        "title": "Descripción"
+       },
+       "url": {
+        "type": "string",
+        "title": "URL"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Líneas, proyectos, publicaciones, revistas y convenios.",
+ "x-orden": 10
+}

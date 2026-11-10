@@ -1,0 +1,252 @@
+{
+ "type": "object",
+ "title": "Sitio",
+ "properties": {
+  "programa": {
+   "type": "object",
+   "title": "Programa",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "title": "Nombre completo"
+    },
+    "nombreCorto": {
+     "type": "string",
+     "title": "Nombre corto"
+    }
+   }
+  },
+  "universidad": {
+   "type": "object",
+   "title": "Universidad",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "title": "Nombre"
+    },
+    "siglas": {
+     "type": "string",
+     "title": "Siglas"
+    },
+    "url": {
+     "type": "string",
+     "title": "Sitio web"
+    },
+    "dominio": {
+     "type": "string",
+     "title": "Dominio del buscador"
+    }
+   }
+  },
+  "facultad": {
+   "type": "string",
+   "title": "Facultad"
+  },
+  "denominacion": {
+   "type": "string",
+   "title": "Denominación (p. ej. Escuela Profesional)"
+  },
+  "wordmark": {
+   "type": "object",
+   "title": "Marca del menú (2 líneas)",
+   "properties": {
+    "linea1": {
+     "type": "string",
+     "title": "Línea 1"
+    },
+    "linea2": {
+     "type": "string",
+     "title": "Línea 2"
+    }
+   }
+  },
+  "tagline": {
+   "type": "string",
+   "title": "Lema"
+  },
+  "hero": {
+   "type": "object",
+   "title": "Portada",
+   "properties": {
+    "eyebrow": {
+     "type": "string",
+     "title": "Texto superior"
+    },
+    "titulo": {
+     "type": "object",
+     "title": "Título",
+     "properties": {
+      "linea1": {
+       "type": "string",
+       "title": "Línea 1"
+      },
+      "linea2": {
+       "type": "string",
+       "title": "Línea 2"
+      }
+     }
+    },
+    "descripcion": {
+     "type": "string",
+     "title": "Descripción",
+     "x-ui": "textarea"
+    },
+    "ctas": {
+     "type": "object",
+     "title": "Botones",
+     "properties": {
+      "primary": {
+       "type": "object",
+       "title": "Enlace",
+       "properties": {
+        "label": {
+         "type": "string",
+         "title": "Texto"
+        },
+        "to": {
+         "type": "string",
+         "title": "Ruta o URL"
+        }
+       }
+      },
+      "secondary": {
+       "type": "object",
+       "title": "Enlace",
+       "properties": {
+        "label": {
+         "type": "string",
+         "title": "Texto"
+        },
+        "to": {
+         "type": "string",
+         "title": "Ruta o URL"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "acreditacion": {
+   "type": "object",
+   "title": "Acreditación",
+   "properties": {
+    "entidad": {
+     "type": "string",
+     "title": "Entidad"
+    },
+    "estado": {
+     "type": "string",
+     "title": "Estado",
+     "enum": [
+      "acreditada",
+      "en-proceso",
+      "no-acreditada"
+     ]
+    },
+    "texto": {
+     "type": "string",
+     "title": "Texto del sello"
+    },
+    "mostrarSello": {
+     "type": "boolean",
+     "title": "Mostrar sello"
+    }
+   }
+  },
+  "cifras": {
+   "type": "array",
+   "title": "Cifras destacadas",
+   "items": {
+    "type": "object",
+    "title": "Cifra",
+    "properties": {
+     "numero": {
+      "type": "string",
+      "title": "Número"
+     },
+     "etiqueta": {
+      "type": "string",
+      "title": "Etiqueta"
+     },
+     "sub": {
+      "type": "string",
+      "title": "Detalle"
+     }
+    }
+   }
+  },
+  "decana": {
+   "type": "object",
+   "title": "Mensaje de bienvenida",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "title": "Nombre"
+    },
+    "cargo": {
+     "type": "string",
+     "title": "Cargo"
+    },
+    "mensaje": {
+     "type": "string",
+     "title": "Mensaje",
+     "x-ui": "textarea"
+    },
+    "video": {
+     "type": "object",
+     "title": "Video",
+     "properties": {
+      "youtubeId": {
+       "type": "string",
+       "title": "ID de YouTube"
+      },
+      "start": {
+       "type": "integer",
+       "title": "Inicio (segundos)"
+      }
+     }
+    }
+   }
+  },
+  "enlaces": {
+   "type": "object",
+   "title": "Enlaces",
+   "properties": {
+    "libroReclamaciones": {
+     "type": "string",
+     "title": "Libro de reclamaciones"
+    },
+    "bolsaTrabajo": {
+     "type": "string",
+     "title": "Bolsa de trabajo"
+    }
+   }
+  },
+  "enlacesInstitucionales": {
+   "type": "array",
+   "title": "Portales institucionales",
+   "items": {
+    "type": "object",
+    "title": "Portal",
+    "properties": {
+     "label": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "url": {
+      "type": "string",
+      "title": "URL"
+     }
+    },
+    "required": [
+     "label",
+     "url"
+    ]
+   }
+  }
+ },
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Identidad, portada, acreditación, cifras y enlaces institucionales.",
+ "x-orden": 1
+}
