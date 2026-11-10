@@ -29,3 +29,17 @@ Aplicar en TODO código nuevo (backend y frontend). Origen: auditoría pedida po
 - `docker-entrypoint.sh` arranca como root solo para dar permisos al volumen y baja a `app` con `su-exec`.
 - `seed/uploads/` son copias de los archivos iniciales (nombre = id en la tabla `media`); al arrancar se reponen los que falten (`UPLOADS_SEED_DIR`).
 - Consultas de contacto: los cambios de estado van siempre por `contacto.CambiarEstado` (transiciones atómicas); el panel repite el mismo mapa en `panel/src/pages/Consultas.tsx`.
+
+## Convención de commits
+Se usa **Conventional Commits**, en español y a nombre único del autor (sin líneas `Co-Authored-By`).
+
+- Formato: `tipo(ámbito): resumen` — en imperativo, minúscula inicial, sin punto final, máximo ~72 caracteres.
+- Tipos: `feat` (función nueva), `fix` (corrección), `perf` (rendimiento), `refactor`, `style` (formato), `docs`, `test`, `build` (Docker, dependencias, compilados), `ci` (GitHub Actions), `chore` (mantenimiento).
+- Ámbito: el módulo tocado (`contacto`, `perfil`, `panel`, `auth`, `noticias`, `railway`…).
+- **Un commit = un cambio lógico.** No mezclar una función nueva con formato o documentación ajena.
+- Cada commit debe compilar y pasar las comprobaciones del proyecto.
+- El cuerpo (opcional, tras una línea en blanco) explica el **porqué**, no el cómo.
+- Cambios incompatibles: `tipo(ámbito)!: …` y una línea `BREAKING CHANGE: …` en el cuerpo.
+- No reescribir el historial ya subido (`push --force`) salvo acuerdo expreso.
+
+Ejemplos: `feat(contacto): validar las transiciones de estado`, `fix(auth): renovar la sesión al cambiar la clave`, `docs: guía de despliegue en Railway`.
