@@ -31,6 +31,9 @@ func (a *API) soloSuperadmin(h http.HandlerFunc) http.HandlerFunc {
 	})
 }
 
+// reHostSitio: dominio (letras, números, guiones y puntos) con puerto opcional.
+var reHostSitio = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?(:[0-9]{1,5})?$`)
+
 var reSlug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
 // slugDe convierte «Ingeniería Civil» en «ingenieria-civil».
@@ -400,6 +403,9 @@ func origenDeSitio(v string) (string, error) {
 		host = u.Hostname()
 	}
 	local := host == "localhost" || host == "127.0.0.1"
+	if err == nil && !reHostSitio.MatchString(u.Host) { // nada de «;», comillas ni otros signos: acaba en una cabecera CSP
+		err = errors.New("dirección inválida")
+	}
 	if err != nil || host == "" || u.User != nil || (u.Scheme != "https" && !(u.Scheme == "http" && local)) || (u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.Fragment != "" {
 		return "", errors.New("escribe solo la dirección del sitio, por ejemplo https://agroindustrial.unitru.edu.pe")
 	}
