@@ -25,6 +25,7 @@ Si el volumen está vacío, repone solo los archivos iniciales de `seed/uploads/
 | `COOKIE_SECURE` | `true` |
 | `HSTS` | `true` |
 | `TRUST_PROXY` | `true` (Railway pone un proxy delante; así el límite de intentos ve la IP real) |
+| `CLIENT_IP_HEADER` | Opcional. Solo si en los registros la IP de `seguridad: login correcto ip="…"` no es la del visitante: poner la cabecera donde Railway entrega la IP real (p. ej. `X-Real-IP`) |
 | `CORS_ORIGINS` | Dirección del sitio público, p. ej. `https://informatica.unitru.edu.pe` |
 | `SITE_ORIGINS` | La misma dirección del sitio (vista previa del panel) |
 

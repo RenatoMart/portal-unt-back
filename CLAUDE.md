@@ -43,3 +43,9 @@ Se usa **Conventional Commits**, en español y a nombre único del autor (sin l�
 - No reescribir el historial ya subido (`push --force`) salvo acuerdo expreso.
 
 Ejemplos: `feat(contacto): validar las transiciones de estado`, `fix(auth): renovar la sesión al cambiar la clave`, `docs: guía de despliegue en Railway`.
+
+## Sesión e intentos de acceso (decisiones)
+- Freno de login: 10/5 min por IP, 5/15 min por **cuenta+IP** y 60/h por cuenta sumando todas las IP. No volver a un freno bajo solo por cuenta: permite que un tercero bloquee al dueño.
+- Cerrar sesión anula en el servidor todas las sesiones de la cuenta (`auth.CerrarSesiones`, corte al segundo siguiente).
+- Las noticias públicas se sirven desde `a.publicas` (60 s) y se vacían en `a.invalidar()`; toda ruta pública nueva que lea la base debe cachearse igual.
+- `origenDeSitio` solo admite `dominio[:puerto]` (acaba en la cabecera CSP). La IP del visitante sale de `httpx.IP` (`TRUST_PROXY`, `CLIENT_IP_HEADER`).
