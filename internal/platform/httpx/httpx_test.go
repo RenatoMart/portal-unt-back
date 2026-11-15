@@ -97,3 +97,24 @@ func TestSeguridadCabeceras(t *testing.T) {
 		t.Error("el panel no debe poder incrustarse en otros sitios")
 	}
 }
+
+func TestIPCabeceraPropiaDelProxy(t *testing.T) {
+	r := httptest.NewRequest("GET", "/", nil)
+	r.RemoteAddr = "10.0.0.1:5555"
+	r.Header.Set("X-Forwarded-For", "6.6.6.6, 10.0.0.2")
+	r.Header.Set("X-Real-IP", "198.51.100.7")
+	CabeceraIP = "X-Real-IP"
+	defer func() { ConfiarProxy, CabeceraIP = false, "" }()
+	ConfiarProxy = false
+	if got := IP(r); got != "10.0.0.1" {
+		t.Fatalf("sin proxy de confianza la cabecera se ignora, salió %q", got)
+	}
+	ConfiarProxy = true
+	if got := IP(r); got != "198.51.100.7" {
+		t.Fatalf("con proxy de confianza se usa la cabecera indicada, salió %q", got)
+	}
+	r.Header.Set("X-Real-IP", "no-es-una-ip")
+	if got := IP(r); got != "10.0.0.2" {
+		t.Fatalf("una cabecera sin IP válida se descarta, salió %q", got)
+	}
+}

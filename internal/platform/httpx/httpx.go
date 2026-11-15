@@ -136,9 +136,18 @@ func dinamicoOK(fs []func(string) bool, o string) bool {
 // Si no, X-Forwarded-For lo puede escribir cualquiera y serviría para esquivar los límites por IP.
 var ConfiarProxy bool
 
+// CabeceraIP: si el proxy de confianza entrega la IP real del visitante en una cabecera propia (p. ej. X-Real-IP),
+// se usa esa. Solo se lee con ConfiarProxy activo, y solo si contiene una IP válida.
+var CabeceraIP string
+
 // IP devuelve la IP del cliente. Con proxy de confianza toma la ÚLTIMA entrada de X-Forwarded-For
 // (la que añadió nuestro proxy), nunca la primera (que el cliente controla).
 func IP(r *http.Request) string {
+	if ConfiarProxy && CabeceraIP != "" {
+		if ip := net.ParseIP(strings.TrimSpace(r.Header.Get(CabeceraIP))); ip != nil {
+			return ip.String()
+		}
+	}
 	if ConfiarProxy {
 		if f := r.Header.Get("X-Forwarded-For"); f != "" {
 			partes := strings.Split(f, ",")

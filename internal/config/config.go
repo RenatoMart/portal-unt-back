@@ -30,6 +30,7 @@ type Config struct {
 	// Seguridad
 	CookieSecure   bool          // la cookie de sesión solo viaja por HTTPS (en http://localhost los navegadores lo permiten)
 	ConfiarProxy   bool          // TRUST_PROXY=true solo si hay un proxy de confianza delante: entonces se lee X-Forwarded-For
+	CabeceraIP     string        // CLIENT_IP_HEADER: cabecera donde el proxy de confianza entrega la IP real (opcional)
 	HSTS           bool          // enviar Strict-Transport-Security (solo si el sitio se sirve por HTTPS)
 	SesionInactiva time.Duration // la sesión expira tras este tiempo sin uso (se renueva con la actividad)
 	SesionMaxima   time.Duration // tope absoluto de una sesión, aunque haya actividad
@@ -54,6 +55,7 @@ func Load() (Config, error) {
 		CookieSecure:     env("COOKIE_SECURE", "true") != "false",
 		ConfiarProxy:     env("TRUST_PROXY", "false") == "true",
 		HSTS:             env("HSTS", "false") == "true",
+		CabeceraIP:       strings.TrimSpace(os.Getenv("CLIENT_IP_HEADER")),
 		SesionInactiva:   minutos(env("SESSION_IDLE_MINUTES", "30")),
 		SesionMaxima:     minutos(env("SESSION_MAX_MINUTES", "720")),
 	}

@@ -131,6 +131,7 @@ func run() error {
 		Auth: authStore, Tokens: auth.Tokens{Secreto: []byte(cfg.JWTSecret), Inactividad: cfg.SesionInactiva, Maxima: cfg.SesionMaxima},
 	})
 	httpx.ConfiarProxy = cfg.ConfiarProxy
+	httpx.CabeceraIP = cfg.CabeceraIP
 	// Servidor endurecido: todos los plazos explícitos (Slowloris, clientes lentos) y tope de cabeceras.
 	srv := &http.Server{
 		Addr: ":" + cfg.Port, Handler: api.Routes(),
