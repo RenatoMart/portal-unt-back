@@ -47,13 +47,19 @@ type API struct {
 
 	limContacto *httpx.Limitador
 	limLogin    *httpx.Limitador
-	limCuenta   *httpx.Limitador // intentos fallidos por cuenta (frena la fuerza bruta aunque cambie la IP)
+	limCuenta   *httpx.Limitador // intentos por cuenta desde una misma IP
+	// tope por cuenta sumando todas las IP: alto, para que un tercero no pueda bloquear a su dueño con pocos intentos
+	limCuentaGlobal *httpx.Limitador
+
+	publicas *memo.Cache[string, []byte] // respuestas públicas de noticias ya serializadas
 }
 
 func New(a API) *API {
 	a.limContacto = httpx.NuevoLimitador(5, 10*time.Minute)
 	a.limLogin = httpx.NuevoLimitador(10, 5*time.Minute)
 	a.limCuenta = httpx.NuevoLimitador(5, 15*time.Minute)
+	a.limCuentaGlobal = httpx.NuevoLimitador(60, time.Hour)
+	a.publicas = &memo.Cache[string, []byte]{Max: 500}
 	a.respuestas = &memo.Cache[string, *respuestaCacheada]{Max: 600}
 	a.Hub = realtime.NewHub()
 	a.Hub.Origenes = hostsPermitidos(a.Cfg.CORSOrigins)
@@ -215,7 +221,10 @@ func (a *API) fallo(w http.ResponseWriter, err error) {
 	}
 }
 
-func (a *API) invalidar() { a.Perfil.Invalidar() }
+func (a *API) invalidar() {
+	a.Perfil.Invalidar()
+	a.publicas.Clear()
+}
 
 // respuestaCacheada es una respuesta GET del panel guardada en memoria.
 type respuestaCacheada struct {

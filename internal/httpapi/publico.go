@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"strconv"
 	"strings"
@@ -52,8 +53,12 @@ func (a *API) noticiasPublicas(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	pagina := httpx.QueryInt(r, "pagina", 1)
+	pagina := min(httpx.QueryInt(r, "pagina", 1), 10000)
 	por := min(httpx.QueryInt(r, "por_pagina", 12), 50)
+	clave := "lista|" + strconv.FormatInt(esc.ID, 10) + "|" + strconv.Itoa(pagina) + "|" + strconv.Itoa(por)
+	if a.servirPublica(w, clave) {
+		return
+	}
 	lista, total, err := a.Noticias.List(r.Context(), esc.ID, true, por, (pagina-1)*por)
 	if err != nil {
 		a.fallo(w, err)
@@ -63,9 +68,32 @@ func (a *API) noticiasPublicas(w http.ResponseWriter, r *http.Request) {
 	for _, n := range lista {
 		data = append(data, n.Publico())
 	}
-	httpx.JSON(w, http.StatusOK, map[string]any{
+	a.guardarPublica(w, clave, map[string]any{
 		"data": data, "meta": map[string]any{"pagina": pagina, "porPagina": por, "total": total},
 	})
+}
+
+// Las noticias públicas se recuerdan 60 s (y se descartan al instante cuando alguien guarda algo en el panel):
+// una avalancha de visitas no llega a la base de datos.
+func (a *API) servirPublica(w http.ResponseWriter, clave string) bool {
+	cuerpo, ok := a.publicas.Get(clave)
+	if !ok {
+		return false
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	_, _ = w.Write(cuerpo)
+	return true
+}
+
+func (a *API) guardarPublica(w http.ResponseWriter, clave string, v any) {
+	cuerpo, err := json.Marshal(v)
+	if err != nil {
+		a.fallo(w, err)
+		return
+	}
+	a.publicas.Set(clave, cuerpo, 60*time.Second)
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	_, _ = w.Write(cuerpo)
 }
 
 func (a *API) noticiaPublica(w http.ResponseWriter, r *http.Request) {
@@ -79,12 +107,16 @@ func (a *API) noticiaPublica(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, http.StatusBadRequest, "id inválido")
 		return
 	}
+	clave := "una|" + strconv.FormatInt(esc.ID, 10) + "|" + strconv.FormatInt(id, 10)
+	if a.servirPublica(w, clave) {
+		return
+	}
 	n, err := a.Noticias.Get(r.Context(), id)
 	if err != nil || n.EscuelaID != esc.ID || !n.Publicada {
 		httpx.Error(w, http.StatusNotFound, "no encontrado")
 		return
 	}
-	httpx.JSON(w, http.StatusOK, map[string]any{"data": n.Publico()})
+	a.guardarPublica(w, clave, map[string]any{"data": n.Publico()})
 }
 
 // crearConsulta recibe el formulario de contacto (honeypot + límite por IP).

@@ -308,6 +308,15 @@ func (s *Store) CrearUsuario(ctx context.Context, correo, nombre, clave, rol, ti
 	return tx.Commit(ctx)
 }
 
+// CerrarSesiones invalida todas las sesiones abiertas de la cuenta (cierre de sesión).
+// El inicio de sesión se guarda en segundos enteros, así que el corte se pone al comienzo del segundo siguiente:
+// de lo contrario, una sesión iniciada en este mismo segundo seguiría valiendo.
+func (s *Store) CerrarSesiones(ctx context.Context, id int64) error {
+	_, err := s.DB.Exec(ctx, `UPDATE usuario SET token_valido_desde=date_trunc('second', now()) + interval '1 second' WHERE id=$1`, id)
+	s.sesiones.Clear()
+	return err
+}
+
 // Invalidar descarta los usuarios recordados (tras cambiar roles, clave o estado de una cuenta).
 func (s *Store) Invalidar() { s.sesiones.Clear() }
 

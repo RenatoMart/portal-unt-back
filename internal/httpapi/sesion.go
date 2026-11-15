@@ -103,8 +103,11 @@ func (a *API) login(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, http.StatusUnauthorized, auth.ErrCredenciales.Error())
 		return
 	}
-	// Tras 5 fallos seguidos la cuenta se frena 15 min (aunque el atacante cambie de IP).
-	if !a.limCuenta.Permitir("ok:" + cuenta) {
+	// Freno por cuenta DESDE ESTA IP (5 intentos / 15 min): quien falla se frena a sí mismo, no al dueño de la
+	// cuenta, que entra desde otra dirección. Y un tope global por cuenta, mucho más alto, contra la fuerza bruta
+	// repartida entre muchas IP.
+	claveIP := "ip:" + cuenta + "|" + httpx.IP(r)
+	if !a.limCuenta.Permitir(claveIP) || !a.limCuentaGlobal.Permitir(cuenta) {
 		auditar(r, "login bloqueado por cuenta", "cuenta="+enmascarar(cuenta))
 		httpx.Error(w, http.StatusTooManyRequests, "demasiados intentos, espera unos minutos")
 		return
@@ -119,7 +122,7 @@ func (a *API) login(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.limCuenta.Reiniciar("ok:" + cuenta)
+	a.limCuenta.Reiniciar(claveIP)
 	ahora := time.Now()
 	token, exp, err := a.Tokens.Emitir(u.ID, ahora)
 	if err != nil {
@@ -132,7 +135,18 @@ func (a *API) login(w http.ResponseWriter, r *http.Request) {
 	httpx.JSON(w, http.StatusOK, map[string]any{"usuario": u, "csrf": a.Tokens.CSRF(sesion), "expira": exp})
 }
 
+// logout borra la cookie y, además, anula en el servidor las sesiones abiertas de esa cuenta: un token copiado
+// antes de salir deja de servir. La cookie es SameSite=Strict, así que otro sitio no puede provocar este cierre.
 func (a *API) logout(w http.ResponseWriter, r *http.Request) {
+	if c, err := r.Cookie(cookieSesion); err == nil && c.Value != "" && origenPropio(r) {
+		if ses, err := a.Tokens.Verificar(c.Value); err == nil {
+			if err := a.Auth.CerrarSesiones(r.Context(), ses.UsuarioID); err != nil {
+				log.Printf("logout: no se pudo anular la sesión: %v", err)
+			} else {
+				auditar(r, "sesión cerrada", "usuario="+strconv.FormatInt(ses.UsuarioID, 10))
+			}
+		}
+	}
 	a.borrar(w)
 	w.WriteHeader(http.StatusNoContent)
 }
