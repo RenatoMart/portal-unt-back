@@ -1,0 +1,1 @@
+import{j as e,E as s,T as o}from"./index-BDLWxHgc.js";import{B as i}from"./MediaPicker-BfyPagAw.js";function t(){return e.jsxs(e.Fragment,{children:[e.jsx(s,{titulo:"Archivos",descripcion:"Imágenes y PDFs que usa el sitio. Súbelos aquí y luego elígelos desde cualquier sección, docente o noticia."}),e.jsx(o,{children:e.jsx(i,{})})]})}export{t as default};
