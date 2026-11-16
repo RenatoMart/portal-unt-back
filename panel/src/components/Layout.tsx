@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Building2, ExternalLink, FolderOpen, Home, LayoutPanelTop, LogOut, Menu, MessageSquare, Newspaper, Users, X, type LucideIcon } from 'lucide-react';
 import { api, type Consulta } from '../lib/api';
 import { useSesion } from '../lib/sesion';
+import { useSitio } from '../lib/sitio';
 import { precargar, rutasDe } from '../lib/precarga';
 import { useCarga } from './ui';
 
@@ -15,11 +16,11 @@ const grupos: { titulo?: string; items: Enlace[] }[] = [
 ];
 const rol = { superadmin: 'Superadministrador', admin: 'Administrador', editor: 'Editor' } as const;
 const escudo = `${import.meta.env.BASE_URL}escudo.png`;
-const urlSitio = () => localStorage.getItem('portal_site_url') || (import.meta.env.VITE_SITE_URL as string | undefined) || 'http://localhost:5173';
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { usuario, salir, arbol, escuelaId, escuelaNombre, elegirEscuela } = useSesion();
   const superadmin = !!usuario?.roles?.some((r) => r.rol === 'superadmin');
+  const sitio = useSitio();
   const [abierto, setAbierto] = useState(false);
   const { pathname } = useLocation();
   const ancho = /^\/(contenido|docentes|noticias|plan)\/[^/]+/.test(pathname) ? 'max-w-[1800px]' : 'max-w-6xl';
@@ -119,9 +120,11 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="truncate">{escuelas[0]?.nombre}</span>
             </div>
           )}
-          <a href={urlSitio()} target="_blank" rel="noreferrer" className="ml-auto inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-semibold text-primary ring-1 ring-inset ring-gray-300 transition-colors hover:bg-gray-50">
+{sitio && (
+                    <a href={sitio} target="_blank" rel="noreferrer" className="ml-auto inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-semibold text-primary ring-1 ring-inset ring-gray-300 transition-colors hover:bg-gray-50">
             <ExternalLink className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Ver el sitio</span>
           </a>
+          )}
         </header>
         <main id="contenido-principal" className={`mx-auto w-full ${ancho} flex-1 px-4 py-7 sm:px-8 sm:py-9`}>
           <div key={pathname} className="anim-entrada">{children}</div>

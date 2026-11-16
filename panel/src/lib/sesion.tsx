@@ -31,11 +31,10 @@ export function SesionProvider({ children }: { children: ReactNode }) {
   const [arbol, setArbol] = useState<NodoUniversidad[]>([]);
   const [escuelaId, setEscuelaId] = useState<number | null>(Number(localStorage.getItem(ESC_KEY)) || null);
 
-  // La dirección del sitio de la escuela activa alimenta «Ver el sitio» y la vista previa.
-  const dominioActivo = arbol.flatMap((u) => u.facultades.flatMap((f) => f.escuelas)).find((e) => e.id === escuelaId)?.dominio ?? '';
+  // Limpieza: versiones anteriores guardaban aquí la dirección del sitio; ahora sale siempre de la escuela (lib/sitio.ts).
   useEffect(() => {
-    try { if (dominioActivo) localStorage.setItem('portal_site_url', dominioActivo); else localStorage.removeItem('portal_site_url'); } catch { /* sin almacenamiento */ }
-  }, [dominioActivo]);
+    try { localStorage.removeItem('portal_site_url'); } catch { /* sin almacenamiento */ }
+  }, []);
 
   const salir = useCallback(() => {
     fijarCsrf('');

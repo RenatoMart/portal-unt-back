@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, ChevronRight, ExternalLink, FolderOpen, LayoutPanelTop, MessageSquare, Newspaper, Users, type LucideIcon } from 'lucide-react';
 import { api, type Consulta, type Docente, type Plan } from '../lib/api';
 import { useSesion } from '../lib/sesion';
+import { useSitio } from '../lib/sitio';
 import { Encabezado, ErrorCaja, Esqueleto, Insignia, Tarjeta, useCarga } from '../components/ui';
 
 interface Resumen { docentes: Docente[]; noticias: number; planes: Plan[]; consultas: Consulta[] }
@@ -28,6 +29,7 @@ function Dato({ a, etiqueta, valor, nota, destacado }: { a: string; etiqueta: st
 
 export default function Inicio() {
   const { escuelaId, escuelaNombre, usuario } = useSesion();
+  const sitio = useSitio();
   const { datos, cargando, error, recargar } = useCarga<Resumen | null>(async () => {
     if (!escuelaId) return null;
     const [docentes, noticias, planes, consultas] = await Promise.all([
@@ -79,10 +81,12 @@ export default function Inicio() {
               </>
             )}
           </Tarjeta>
-          <a href={localStorage.getItem('portal_site_url') || 'http://localhost:5173'} target="_blank" rel="noreferrer"
+{sitio && (
+                    <a href={sitio} target="_blank" rel="noreferrer"
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-primary ring-1 ring-inset ring-gray-300 transition-colors hover:bg-gray-50">
             <ExternalLink className="h-4 w-4" aria-hidden="true" /> Abrir el sitio público
           </a>
+          )}
           {sinAtender > 0 && (
             <Link to="/consultas" className="mt-3 flex items-center gap-2 text-sm font-semibold text-primary hover:underline"><MessageSquare className="h-4 w-4" aria-hidden="true" /> Revisar {sinAtender === 1 ? 'la consulta nueva' : `las ${sinAtender} consultas nuevas`}</Link>
           )}

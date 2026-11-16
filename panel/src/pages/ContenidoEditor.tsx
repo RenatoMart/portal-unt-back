@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Download, Eye, EyeOff, History, Save } from 'lucide-react';
 import { api, comoConflicto, type Definicion, type DocContenido, type TipoAmbito, type VersionInfo } from '../lib/api';
 import { useSesion } from '../lib/sesion';
+import { useSitio } from '../lib/sitio';
 import { fusionProfunda } from '../lib/fusion';
 import { previaDe } from '../lib/previa';
 import { ubicar } from '../lib/mapa';
@@ -17,14 +18,15 @@ import { Boton, EsqueletoBloques, ErrorCaja, Insignia, Modal, Tarjeta, useAviso,
 const nombres: Record<TipoAmbito, string> = { escuela: 'Escuela', facultad: 'Facultad', universidad: 'Universidad' };
 type Capas = Record<TipoAmbito, unknown | null>;
 const esAncho = () => window.matchMedia('(min-width: 1280px)').matches;
-const hostSitio = () => {
-  try { return new URL(localStorage.getItem('portal_site_url') || (import.meta.env.VITE_SITE_URL as string | undefined) || 'http://localhost:5173').host; } catch { return 'sitio'; }
+const hostDe = (sitio: string) => {
+  try { return new URL(sitio).host; } catch { return 'sitio de la escuela'; }
 };
 
 export default function ContenidoEditor() {
   const { clave = '' } = useParams();
   const [sp, setSp] = useSearchParams();
   const { ambitos, escuelaId, escuelaSlug } = useSesion();
+  const sitio = useSitio();
   const aviso = useAviso();
   const confirmar = useConfirmar();
   const nav = useNavigate();
@@ -250,7 +252,7 @@ export default function ContenidoEditor() {
           <div className="order-first min-w-0 space-y-4 xl:sticky xl:top-20 xl:order-none xl:self-start">
             <VistaPrevia paginas={paginasVista} ruta={rutaP} borradores={efectivo === null ? [] : [{ clave, datos: efectivo }]}
               nota={`${info.donde} ${tipo !== 'escuela' ? `Editas el nivel «${nombres[tipo]}»: se ve cómo queda en esta escuela.` : ''}`.trim()} />
-            {clave === 'seo' && <TarjetaBuscador titulo={ef.title} descripcion={ef.description} url={`${hostSitio()} › inicio`} />}
+            {clave === 'seo' && <TarjetaBuscador titulo={ef.title} descripcion={ef.description} url={`${hostDe(sitio)} › inicio`} />}
           </div>
         )}
       </div>
