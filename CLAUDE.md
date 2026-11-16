@@ -46,6 +46,7 @@ Ejemplos: `feat(contacto): validar las transiciones de estado`, `fix(auth): reno
 
 ## Sesión e intentos de acceso (decisiones)
 - Freno de login: 10/5 min por IP, 5/15 min por **cuenta+IP** y 60/h por cuenta sumando todas las IP. No volver a un freno bajo solo por cuenta: permite que un tercero bloquee al dueño.
-- Cerrar sesión anula en el servidor todas las sesiones de la cuenta (`auth.CerrarSesiones`, corte al segundo siguiente).
+- Las sesiones se invalidan con un **número de versión por cuenta** (`usuario.sesion_version`, claim `ver` del token): cerrar sesión (`auth.CerrarSesiones`), cambiar la clave o desactivar la cuenta lo suben, y un token solo vale si lleva el número vigente. No volver a compararlas por fechas: con segundos enteros fallaba cuando todo ocurría en el mismo segundo.
+- En el panel, dentro de una escuela NO hay botones Escuela/Facultad/Universidad: se trabaja sobre la escuela, y el contenido compartido (facultad, universidad) se entra con el enlace «Editar contenido compartido» (`components/SelectorAmbito.tsx`), que avisa de que afecta a otras escuelas.
 - Las noticias públicas se sirven desde `a.publicas` (60 s) y se vacían en `a.invalidar()`; toda ruta pública nueva que lea la base debe cachearse igual.
 - `origenDeSitio` solo admite `dominio[:puerto]` (acaba en la cabecera CSP). La IP del visitante sale de `httpx.IP` (`TRUST_PROXY`, `CLIENT_IP_HEADER`).
