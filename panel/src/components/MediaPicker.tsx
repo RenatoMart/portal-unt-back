@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
 import { FileText, ImageIcon, Trash2, Upload } from 'lucide-react';
 import { api, type MediaItem, type TipoAmbito } from '../lib/api';
+import SelectorAmbito from './SelectorAmbito';
 import { useSesion } from '../lib/sesion';
 import { Boton, Cargando, ErrorCaja, Modal, useAviso, useCarga, useConfirmar } from './ui';
 
-const etiquetaAmbito: Record<TipoAmbito, string> = { escuela: 'Escuela', facultad: 'Facultad', universidad: 'Universidad' };
 const esImagen = (m: MediaItem) => m.mime.startsWith('image/');
 export const tamanoLegible = (b: number) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
@@ -14,7 +14,7 @@ export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => 
   const aviso = useAviso();
   const confirmar = useConfirmar();
   const editables = ambitos.filter((a) => a.editable);
-  const [tipo, setTipo] = useState<TipoAmbito>(editables[0]?.tipo ?? 'escuela');
+  const [tipo, setTipo] = useState<TipoAmbito>(editables.some((a) => a.tipo === 'escuela') ? 'escuela' : (editables[0]?.tipo ?? 'escuela'));
   const ambito = ambitos.find((a) => a.tipo === tipo);
   const entrada = useRef<HTMLInputElement>(null);
   const [subiendo, setSubiendo] = useState(false);
@@ -55,14 +55,7 @@ export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => 
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-lg bg-gray-100 p-1" role="tablist">
-          {editables.map((a) => (
-            <button key={a.tipo} role="tab" aria-selected={a.tipo === tipo} type="button" onClick={() => setTipo(a.tipo)}
-              className={`rounded-md px-3 py-1.5 text-sm font-semibold ${a.tipo === tipo ? 'bg-white text-primary shadow-sm' : 'text-gray-600'}`}>
-              {etiquetaAmbito[a.tipo]}
-            </button>
-          ))}
-        </div>
+        <div className="min-w-0 flex-1"><SelectorAmbito tipo={ambito?.tipo ?? tipo} onCambiar={setTipo} /></div>
         <div>
           <input ref={entrada} type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,application/pdf" onChange={(e) => subir(e.target.files)} />
           <Boton onClick={() => entrada.current?.click()} disabled={subiendo || !ambito}>

@@ -5,15 +5,10 @@ import { api, type Definicion, type ResumenContenido, type TipoAmbito } from '..
 import { useSesion } from '../lib/sesion';
 import { MAPA } from '../lib/mapa';
 import BarraSecciones from '../components/BarraSecciones';
+import SelectorAmbito from '../components/SelectorAmbito';
 import { Encabezado, ErrorCaja, EsqueletoBloques, Insignia, useCarga } from '../components/ui';
 
 const fechaCorta = (iso: string) => new Date(iso).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' }).replace(/[.-]/g, ' ').replace(/\s+/g, ' ').trim();
-const nombres: Record<TipoAmbito, string> = { escuela: 'Escuela', facultad: 'Facultad', universidad: 'Universidad' };
-const ayuda: Record<TipoAmbito, string> = {
-  escuela: 'Lo que escribas aquí es propio de esta escuela y tiene prioridad.',
-  facultad: 'Se comparte con todas las escuelas de la facultad (p. ej. el decano).',
-  universidad: 'Se comparte con todas las escuelas de la universidad (p. ej. misión de la UNT).',
-};
 
 export default function ContenidoLista() {
   const { ambitos, escuelaNombre } = useSesion();
@@ -35,17 +30,7 @@ export default function ContenidoLista() {
       <Encabezado titulo="Contenido del sitio" descripcion={`Elige la sección como en el menú del sitio y luego la página que quieres cambiar. Estás en: ${escuelaNombre}.`} />
       <BarraSecciones activa={seccion.id} onElegir={(id) => setSp({ s: id, ambito: ambitoActual })} />
 
-      {(editables.length > 1) && (
-        <div className="mb-4">
-          <div className="flex gap-1 rounded-lg bg-gray-100 p-1 sm:w-fit" role="tablist" aria-label="Ámbito de edición">
-            {editables.map((a) => (
-              <button key={a.tipo} role="tab" aria-selected={a.tipo === ambito?.tipo} type="button" onClick={() => setTipo(a.tipo)}
-                className={`rounded-md px-3.5 py-1.5 text-sm font-semibold ${a.tipo === ambito?.tipo ? 'bg-white text-primary shadow-sm' : 'text-gray-600'}`}>{nombres[a.tipo]}</button>
-            ))}
-          </div>
-          {ambito && <p className="mt-2 text-sm text-gray-600"><strong>{ambito.nombre}.</strong> {ayuda[ambito.tipo]}</p>}
-        </div>
-      )}
+      <SelectorAmbito tipo={ambito?.tipo ?? 'escuela'} onCambiar={setTipo} />
 
       {(defs.error || propios.error) && <ErrorCaja mensaje={defs.error || propios.error} />}
       <h2 className="text-xl font-bold text-primary">{seccion.nombre}</h2>

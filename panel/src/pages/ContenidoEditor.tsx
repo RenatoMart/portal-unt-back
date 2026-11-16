@@ -8,6 +8,7 @@ import { fusionProfunda } from '../lib/fusion';
 import { previaDe } from '../lib/previa';
 import { ubicar } from '../lib/mapa';
 import BarraSecciones from '../components/BarraSecciones';
+import SelectorAmbito from '../components/SelectorAmbito';
 import { AvisoCambioAjeno, Colaboradores, ModalConflicto, combinar } from '../components/Colaboracion';
 import { useSala } from '../lib/useSala';
 import { SchemaForm } from '../components/SchemaForm';
@@ -216,12 +217,7 @@ export default function ContenidoEditor() {
       <div className={`flex flex-col gap-6 ${previa ? 'xl:grid xl:grid-cols-2' : ''}`}>
         <div className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className={`flex gap-1 rounded-lg bg-gray-100 p-1 ${ambitos.filter((a) => a.editable).length < 2 ? "hidden" : ""}`} role="tablist" aria-label="Ámbito">
-              {ambitos.filter((a) => a.editable).map((a) => (
-                <button key={a.tipo} role="tab" aria-selected={a.tipo === tipo} type="button" onClick={() => cambiarAmbito(a.tipo)}
-                  className={`rounded-md px-3 py-1.5 text-sm font-semibold ${a.tipo === tipo ? 'bg-white text-primary shadow-sm' : 'text-gray-600'}`}>{nombres[a.tipo]}</button>
-              ))}
-            </div>
+            <div className="min-w-0 flex-1"><SelectorAmbito tipo={tipo} onCambiar={cambiarAmbito} /></div>
             <div className="flex flex-wrap gap-2">
               <Boton variante="secundario" onClick={() => setPrevia(!previa)} aria-pressed={previa}>{previa ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />} {previa ? 'Ocultar vista previa' : 'Vista previa'}</Boton>
               <Boton variante="secundario" onClick={cargarHeredado}><Download className="h-4 w-4" /> Cargar valor actual del sitio</Boton>
