@@ -38,8 +38,9 @@ type Usuario struct {
 	Nombre string `json:"nombre"`
 	Roles  []Rol  `json:"roles"`
 
-	// Sesiones iniciadas antes de este instante no valen (cambio de clave/rol). Nunca sale hacia el cliente.
-	TokenDesde time.Time `json:"-"`
+	// Número de sesión vigente: un token solo vale si lleva este número (cambio de clave, desactivación o cierre de
+	// sesión lo suben). Nunca sale hacia el cliente.
+	SesionVersion int `json:"-"`
 }
 
 // EsSuperadmin: acceso total a la universidad completa.
@@ -93,8 +94,8 @@ func (s *Store) Autenticar(ctx context.Context, correo, clave string) (*Usuario,
 	u := Usuario{}
 	var hash string
 	var activo bool
-	err := s.DB.QueryRow(ctx, `SELECT id, correo, nombre, hash, activo, token_valido_desde FROM usuario WHERE lower(correo)=lower($1)`, strings.TrimSpace(correo)).
-		Scan(&u.ID, &u.Correo, &u.Nombre, &hash, &activo, &u.TokenDesde)
+	err := s.DB.QueryRow(ctx, `SELECT id, correo, nombre, hash, activo, sesion_version FROM usuario WHERE lower(correo)=lower($1)`, strings.TrimSpace(correo)).
+		Scan(&u.ID, &u.Correo, &u.Nombre, &hash, &activo, &u.SesionVersion)
 	if errors.Is(err, pgx.ErrNoRows) {
 		_ = bcrypt.CompareHashAndPassword(hashFalso(), []byte(clave)) // mismo coste que un usuario real: no se puede distinguir «no existe» de «clave mala» por el tiempo
 		return nil, ErrCredenciales
@@ -130,7 +131,7 @@ func (s *Store) PorID(ctx context.Context, id int64) (*Usuario, error) {
 func (s *Store) porIDDB(ctx context.Context, id int64) (*Usuario, error) {
 	u := Usuario{}
 	var activo bool
-	err := s.DB.QueryRow(ctx, `SELECT id, correo, nombre, activo, token_valido_desde FROM usuario WHERE id=$1`, id).Scan(&u.ID, &u.Correo, &u.Nombre, &activo, &u.TokenDesde)
+	err := s.DB.QueryRow(ctx, `SELECT id, correo, nombre, activo, sesion_version FROM usuario WHERE id=$1`, id).Scan(&u.ID, &u.Correo, &u.Nombre, &activo, &u.SesionVersion)
 	if errors.Is(err, pgx.ErrNoRows) || (err == nil && !activo) {
 		return nil, ErrToken
 	}
@@ -205,6 +206,7 @@ type Tokens struct {
 
 // Sesion son los datos verificados de un token.
 type Sesion struct {
+	Version   int // número de sesión de la cuenta al iniciar (debe coincidir con el vigente)
 	UsuarioID int64
 	Inicio    time.Time // cuándo se inició la sesión (login)
 	Expira    time.Time
@@ -212,11 +214,12 @@ type Sesion struct {
 
 type reclamos struct {
 	jwt.RegisteredClaims
-	Inicio int64 `json:"ses"`
+	Inicio  int64 `json:"ses"`
+	Version int   `json:"ver"`
 }
 
 // Emitir crea un token que vence en `Inactividad`, sin pasar de `inicio + Maxima`.
-func (t Tokens) Emitir(uid int64, inicio time.Time) (string, time.Time, error) {
+func (t Tokens) Emitir(uid int64, inicio time.Time, version int) (string, time.Time, error) {
 	ahora := time.Now()
 	exp := ahora.Add(t.Inactividad)
 	if tope := inicio.Add(t.Maxima); exp.After(tope) {
@@ -227,7 +230,8 @@ func (t Tokens) Emitir(uid int64, inicio time.Time) (string, time.Time, error) {
 			Subject: strconv.FormatInt(uid, 10), Issuer: emisor, Audience: jwt.ClaimStrings{audiencia},
 			ExpiresAt: jwt.NewNumericDate(exp), IssuedAt: jwt.NewNumericDate(ahora), NotBefore: jwt.NewNumericDate(ahora.Add(-5 * time.Second)),
 		},
-		Inicio: inicio.Unix(),
+		Inicio:  inicio.Unix(),
+		Version: version,
 	})
 	s, err := tok.SignedString(t.Secreto)
 	return s, exp, err
@@ -249,7 +253,7 @@ func (t Tokens) Verificar(token string) (Sesion, error) {
 	if time.Since(ini) > t.Maxima+time.Minute {
 		return Sesion{}, ErrToken
 	}
-	return Sesion{UsuarioID: id, Inicio: ini, Expira: c.ExpiresAt.Time}, nil
+	return Sesion{UsuarioID: id, Inicio: ini, Expira: c.ExpiresAt.Time, Version: c.Version}, nil
 }
 
 // CSRF devuelve el token anti-CSRF de una sesión: HMAC de la sesión con el secreto del servidor. No se guarda en
@@ -298,7 +302,7 @@ func (s *Store) CrearUsuario(ctx context.Context, correo, nombre, clave, rol, ti
 	defer tx.Rollback(ctx)
 	var id int64
 	if err := tx.QueryRow(ctx, `INSERT INTO usuario (correo, nombre, hash) VALUES ($1,$2,$3)
-		ON CONFLICT (correo) DO UPDATE SET nombre=EXCLUDED.nombre, hash=EXCLUDED.hash, activo=true, token_valido_desde=now() RETURNING id`,
+		ON CONFLICT (correo) DO UPDATE SET nombre=EXCLUDED.nombre, hash=EXCLUDED.hash, activo=true, sesion_version=usuario.sesion_version+1 RETURNING id`,
 		strings.TrimSpace(correo), nombre, string(hash)).Scan(&id); err != nil {
 		return err
 	}
@@ -314,7 +318,7 @@ func (s *Store) CrearUsuario(ctx context.Context, correo, nombre, clave, rol, ti
 
 // CerrarSesiones invalida todas las sesiones abiertas de la cuenta (cierre de sesión).
 func (s *Store) CerrarSesiones(ctx context.Context, id int64) error {
-	_, err := s.DB.Exec(ctx, `UPDATE usuario SET token_valido_desde=now() WHERE id=$1`, id)
+	_, err := s.DB.Exec(ctx, `UPDATE usuario SET sesion_version=sesion_version+1 WHERE id=$1`, id)
 	s.sesiones.Clear()
 	return err
 }

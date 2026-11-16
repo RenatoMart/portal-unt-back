@@ -358,7 +358,7 @@ func (a *API) adminCuentaActualizar(w http.ResponseWriter, r *http.Request) {
 	}
 	defer tx.Rollback(r.Context()) //nolint:errcheck
 	if in.Activo != nil {
-		if tag, err := tx.Exec(r.Context(), `UPDATE usuario SET activo=$2, token_valido_desde=now() WHERE id=$1`, id, *in.Activo); err != nil || tag.RowsAffected() == 0 {
+		if tag, err := tx.Exec(r.Context(), `UPDATE usuario SET activo=$2, sesion_version=sesion_version+1 WHERE id=$1`, id, *in.Activo); err != nil || tag.RowsAffected() == 0 {
 			if err == nil {
 				err = pgx.ErrNoRows
 			}
@@ -376,7 +376,7 @@ func (a *API) adminCuentaActualizar(w http.ResponseWriter, r *http.Request) {
 			a.fallo(w, err)
 			return
 		}
-		if _, err := tx.Exec(r.Context(), `UPDATE usuario SET hash=$2, token_valido_desde=now() WHERE id=$1`, id, hash); err != nil {
+		if _, err := tx.Exec(r.Context(), `UPDATE usuario SET hash=$2, sesion_version=sesion_version+1 WHERE id=$1`, id, hash); err != nil {
 			a.fallo(w, err)
 			return
 		}

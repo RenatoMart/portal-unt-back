@@ -124,14 +124,14 @@ func (a *API) login(w http.ResponseWriter, r *http.Request) {
 	}
 	a.limCuenta.Reiniciar(claveIP)
 	ahora := time.Now()
-	token, exp, err := a.Tokens.Emitir(u.ID, ahora)
+	token, exp, err := a.Tokens.Emitir(u.ID, ahora, u.SesionVersion)
 	if err != nil {
 		a.fallo(w, err)
 		return
 	}
 	a.poner(w, token, exp)
 	auditar(r, "login correcto", "usuario="+strconv.FormatInt(u.ID, 10))
-	sesion := auth.Sesion{UsuarioID: u.ID, Inicio: time.Unix(ahora.Unix(), 0), Expira: exp}
+	sesion := auth.Sesion{UsuarioID: u.ID, Inicio: time.Unix(ahora.Unix(), 0), Expira: exp, Version: u.SesionVersion}
 	httpx.JSON(w, http.StatusOK, map[string]any{"usuario": u, "csrf": a.Tokens.CSRF(sesion), "expira": exp})
 }
 
@@ -186,9 +186,9 @@ func (a *API) autenticado(h http.HandlerFunc) http.HandlerFunc {
 			}
 			return
 		}
-		// Cambió la clave, el rol o se cerró la sesión después de iniciar esta. El inicio se guarda en segundos
-		// enteros: una sesión del MISMO segundo que el corte también se descarta (si no, quedaría viva).
-		if !ses.Inicio.After(u.TokenDesde.Truncate(time.Second)) {
+		// Cambió la clave, se desactivó la cuenta o se cerró la sesión después de emitir este token: el número de
+		// sesión de la cuenta ya no coincide.
+		if ses.Version != u.SesionVersion {
 			a.borrar(w)
 			httpx.Error(w, http.StatusUnauthorized, auth.ErrToken.Error())
 			return
@@ -202,7 +202,7 @@ func (a *API) autenticado(h http.HandlerFunc) http.HandlerFunc {
 		}
 		// Renovación: si queda menos de la mitad de la vida del token, se emite uno nuevo (respetando el tope absoluto).
 		if time.Until(ses.Expira) < a.Tokens.Inactividad/2 && time.Since(ses.Inicio) < a.Tokens.Maxima {
-			if t, exp, err := a.Tokens.Emitir(ses.UsuarioID, ses.Inicio); err == nil {
+			if t, exp, err := a.Tokens.Emitir(ses.UsuarioID, ses.Inicio, ses.Version); err == nil {
 				a.poner(w, t, exp)
 			}
 		}

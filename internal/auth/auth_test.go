@@ -41,7 +41,7 @@ func nuevosTokens() Tokens {
 
 func TestTokens(t *testing.T) {
 	tk := nuevosTokens()
-	token, _, err := tk.Emitir(42, time.Now())
+	token, _, err := tk.Emitir(42, time.Now(), 0)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,7 +55,7 @@ func TestTokens(t *testing.T) {
 	}
 	viejo := tk
 	viejo.Inactividad = -time.Minute
-	vencido, _, _ := viejo.Emitir(1, time.Now())
+	vencido, _, _ := viejo.Emitir(1, time.Now(), 0)
 	if _, err := tk.Verificar(vencido); err == nil {
 		t.Fatal("un token vencido debe rechazarse")
 	}
@@ -105,7 +105,7 @@ func TestTokenEmisorYAudiencia(t *testing.T) {
 func TestSesionTopeAbsoluto(t *testing.T) {
 	tk := nuevosTokens()
 	inicio := time.Now().Add(-11*time.Hour - 50*time.Minute) // casi en el tope de 12 h
-	_, exp, _ := tk.Emitir(1, inicio)
+	_, exp, _ := tk.Emitir(1, inicio, 0)
 	if exp.After(inicio.Add(tk.Maxima)) {
 		t.Fatalf("el token no puede vivir más allá del tope absoluto: %v", exp)
 	}
@@ -123,5 +123,21 @@ func TestCSRF(t *testing.T) {
 	}
 	if tk.CSRFValido(Sesion{UsuarioID: 8, Inicio: ses.Inicio}, ok) {
 		t.Fatal("el CSRF de otra sesión/usuario no debe valer")
+	}
+}
+
+func TestTokenLlevaLaVersionDeSesion(t *testing.T) {
+	tk := Tokens{Secreto: []byte("secreto-de-prueba-de-al-menos-32-caracteres"), Inactividad: time.Minute, Maxima: time.Hour}
+	token, _, err := tk.Emitir(7, time.Now(), 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := tk.Verificar(token)
+	if err != nil || s.Version != 3 {
+		t.Fatalf("la versión debe viajar en el token: %+v %v", s, err)
+	}
+	// Un token sin versión (emitido antes de existir esta función) se lee como versión 0.
+	if viejo, _, _ := tk.Emitir(7, time.Now(), 0); viejo == "" {
+		t.Fatal("no se emitió el token")
 	}
 }
