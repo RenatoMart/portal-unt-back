@@ -181,6 +181,10 @@ var (
 	falso     []byte
 )
 
+// Precalentar calcula ya el hash de relleno: sin esto, el primer intento con una cuenta inexistente tardaba el
+// doble que los demás y delataba que la cuenta no existía.
+func Precalentar() { hashFalso() }
+
 func hashFalso() []byte {
 	falsoOnce.Do(func() { falso, _ = bcrypt.GenerateFromPassword([]byte("no-existe"), CosteBcrypt) })
 	return falso
@@ -309,10 +313,8 @@ func (s *Store) CrearUsuario(ctx context.Context, correo, nombre, clave, rol, ti
 }
 
 // CerrarSesiones invalida todas las sesiones abiertas de la cuenta (cierre de sesión).
-// El inicio de sesión se guarda en segundos enteros, así que el corte se pone al comienzo del segundo siguiente:
-// de lo contrario, una sesión iniciada en este mismo segundo seguiría valiendo.
 func (s *Store) CerrarSesiones(ctx context.Context, id int64) error {
-	_, err := s.DB.Exec(ctx, `UPDATE usuario SET token_valido_desde=date_trunc('second', now()) + interval '1 second' WHERE id=$1`, id)
+	_, err := s.DB.Exec(ctx, `UPDATE usuario SET token_valido_desde=now() WHERE id=$1`, id)
 	s.sesiones.Clear()
 	return err
 }

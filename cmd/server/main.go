@@ -82,6 +82,7 @@ func run() error {
 	builder := &perfil.Builder{Tenant: tenantStore, Content: contentSvc, Docentes: docStore, Noticias: notStore, Plan: planStore}
 	contentSvc.OnChange = builder.Invalidar
 	authStore := &auth.Store{DB: pool}
+	go auth.Precalentar()
 
 	// Disco nuevo (p. ej. un volumen recién creado en el hosting) con una base que ya tiene archivos registrados:
 	// se reponen las copias que viajan con la imagen. Nunca pisa un archivo existente.

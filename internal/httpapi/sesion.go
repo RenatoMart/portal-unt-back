@@ -186,7 +186,9 @@ func (a *API) autenticado(h http.HandlerFunc) http.HandlerFunc {
 			}
 			return
 		}
-		if ses.Inicio.Before(u.TokenDesde.Truncate(time.Second)) { // cambió la clave/rol después de iniciar esta sesión
+		// Cambió la clave, el rol o se cerró la sesión después de iniciar esta. El inicio se guarda en segundos
+		// enteros: una sesión del MISMO segundo que el corte también se descarta (si no, quedaría viva).
+		if !ses.Inicio.After(u.TokenDesde.Truncate(time.Second)) {
 			a.borrar(w)
 			httpx.Error(w, http.StatusUnauthorized, auth.ErrToken.Error())
 			return
