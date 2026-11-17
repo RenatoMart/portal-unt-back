@@ -5,22 +5,34 @@
   "mision": {
    "type": "string",
    "title": "Misión de la escuela",
-   "x-ui": "textarea"
+   "x-ui": "textarea",
+   "x-ambito": [
+    "escuela"
+   ]
   },
   "vision": {
    "type": "string",
    "title": "Visión de la escuela",
-   "x-ui": "textarea"
+   "x-ui": "textarea",
+   "x-ambito": [
+    "escuela"
+   ]
   },
   "misionUnt": {
    "type": "string",
    "title": "Misión de la universidad",
-   "x-ui": "textarea"
+   "x-ui": "textarea",
+   "x-ambito": [
+    "universidad"
+   ]
   },
   "visionUnt": {
    "type": "string",
    "title": "Visión de la universidad",
-   "x-ui": "textarea"
+   "x-ui": "textarea",
+   "x-ambito": [
+    "universidad"
+   ]
   },
   "valores": {
    "type": "array",
@@ -42,7 +54,10 @@
     "required": [
      "nombre"
     ]
-   }
+   },
+   "x-ambito": [
+    "escuela"
+   ]
   },
   "historia": {
    "type": "object",
@@ -79,7 +94,10 @@
       ]
      }
     }
-   }
+   },
+   "x-ambito": [
+    "escuela"
+   ]
   },
   "objetivosEducacionales": {
    "type": "array",
@@ -101,7 +119,10 @@
     "required": [
      "descripcion"
     ]
-   }
+   },
+   "x-ambito": [
+    "escuela"
+   ]
   },
   "objetivosEducacionalesUnt": {
    "type": "array",
@@ -123,7 +144,10 @@
     "required": [
      "descripcion"
     ]
-   }
+   },
+   "x-ambito": [
+    "universidad"
+   ]
   },
   "objetivosAcademicos": {
    "type": "object",
@@ -143,7 +167,10 @@
       "x-ui": "textarea"
      }
     }
-   }
+   },
+   "x-ambito": [
+    "escuela"
+   ]
   }
  },
  "$schema": "https://json-schema.org/draft/2020-12/schema",

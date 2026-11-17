@@ -3,3 +3,6 @@ data/
 bin/
 *.log
 .idea/
+
+# Guía personal de estudio (no se publica)
+EXPLICACION.md

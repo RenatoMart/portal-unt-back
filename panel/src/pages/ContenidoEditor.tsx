@@ -172,9 +172,15 @@ export default function ContenidoEditor() {
   if (!ambito) return <ErrorCaja mensaje="No tienes acceso a este ámbito." />;
 
   const camposPagina = paginaActual?.campos && def.schema.properties && lugar && lugar.paginas.length > 1 ? paginaActual.campos : undefined;
-  const schemaForm = camposPagina && !verTodo
-    ? { ...def.schema, properties: Object.fromEntries(Object.entries(def.schema.properties ?? {}).filter(([k]) => camposPagina.includes(k))) }
-    : def.schema;
+  // Cada campo puede declarar en qué nivel se edita («x-ambito»): lo de la UNT se edita a nivel universidad y lo de la
+  // escuela a nivel escuela. Dentro de una escuela no se muestran los campos de la universidad (y al revés), para no confundir.
+  const delNivel = (v: unknown) => { const n = (v as { 'x-ambito'?: string[] })['x-ambito']; return !n || n.includes(tipo); };
+  const ocultosPorNivel = Object.entries(def.schema.properties ?? {}).filter(([, v]) => !delNivel(v)).map(([k]) => k);
+  const propiedadesDelNivel = Object.fromEntries(Object.entries(def.schema.properties ?? {}).filter(([k, v]) => delNivel(v) && (!camposPagina || verTodo || camposPagina.includes(k))));
+  const schemaForm = { ...def.schema, properties: propiedadesDelNivel };
+  // Campos que esta página muestra pero que pertenecen a otro nivel (p. ej. la misión de la UNT dentro de una escuela).
+  const deOtroNivel = ocultosPorNivel.filter((k) => !camposPagina || verTodo || camposPagina.includes(k));
+  const puedeEditarUniversidad = ambitos.some((a) => a.tipo === 'universidad' && a.editable);
   const info = previaDe(clave);
   const paginasVista = info.paginas.some((x) => x.ruta === rutaP) || !rutaP ? info.paginas : [...info.paginas, { etiqueta: paginaActual?.nombre ?? 'Página', ruta: rutaP }];
   const ef = (efectivo ?? {}) as Record<string, string>;
@@ -233,7 +239,17 @@ export default function ContenidoEditor() {
                     <button type="button" onClick={() => setVerTodo(!verTodo)} className="font-semibold text-primary hover:underline">{verTodo ? 'Mostrar solo esta página' : 'Mostrar todos los campos de la sección'}</button>
                   </p>
                 )}
-                <SchemaForm schema={schemaForm} valor={borrador} onChange={setBorrador} />
+                {deOtroNivel.length > 0 && tipo === 'escuela' && (
+                  <p className="mb-4 rounded-lg border border-primary/15 bg-primary/5 px-3 py-2 text-sm text-graphite">
+                    Aquí solo editas lo propio de la escuela. Esta página también muestra datos de la universidad ({deOtroNivel.map((k) => ((def.schema.properties?.[k] as { title?: string } | undefined)?.title ?? k).toLowerCase()).join(', ')}): los define la universidad y son iguales en todas las escuelas.{' '}
+                    {puedeEditarUniversidad
+                      ? <button type="button" onClick={() => cambiarAmbito('universidad')} className="font-semibold text-primary underline underline-offset-2">Editar lo de la universidad</button>
+                      : 'Si hay un error, avisa al administrador del sistema.'}
+                  </p>
+                )}
+                {Object.keys(propiedadesDelNivel).length === 0
+                  ? <p className="rounded-lg bg-gray-50 px-3 py-4 text-sm text-gray-600">Esta página no tiene campos para este nivel. {tipo !== 'escuela' && 'Vuelve a la escuela para editar su contenido.'}</p>
+                  : <SchemaForm schema={schemaForm} valor={borrador} onChange={setBorrador} />}
             </>
           </Tarjeta>
 
