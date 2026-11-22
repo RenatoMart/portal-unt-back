@@ -1,14 +1,17 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"strconv"
 	"strings"
 
 	"portal-unt-back/internal/contacto"
+	"portal-unt-back/internal/content"
 	"portal-unt-back/internal/docentes"
 	"portal-unt-back/internal/media"
 	"portal-unt-back/internal/noticias"
@@ -144,6 +147,10 @@ func (a *API) contenidoPut(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		esperada = v
+	}
+	if err := a.validarFuentes(r.Context(), amb, r.PathValue("clave"), datos); err != nil {
+		a.fallo(w, err)
+		return
 	}
 	d, err := a.Content.Put(r.Context(), amb, r.PathValue("clave"), datos, &uid, esperada)
 	if err != nil {
@@ -744,4 +751,49 @@ func tipoSubida(r *http.Request) string {
 		return media.TipoDocumento
 	}
 	return media.TipoImagen
+}
+
+// validarFuentes comprueba los campos que deben salir de una lista que ya existe en el sistema.
+// Hoy: el director de la escuela y el jefe de departamento (sección «autoridades») tienen que ser docentes
+// de esa escuela; no se pueden escribir a mano (el panel ofrece una lista, y aquí se exige lo mismo).
+// El texto es «grado nombre», igual que lo arma el panel (docenteEtiqueta).
+func (a *API) validarFuentes(ctx context.Context, amb tenant.Ambito, clave string, datos json.RawMessage) error {
+	if clave != "autoridades" || amb.Tipo != tenant.Escuela {
+		return nil
+	}
+	var in struct {
+		Director             *struct{ Nombre string } `json:"director"`
+		DirectorDepartamento *struct{ Nombre string } `json:"directorDepartamento"`
+	}
+	if err := json.Unmarshal(datos, &in); err != nil {
+		return nil // la forma del JSON ya la valida el esquema
+	}
+	elegidos := map[string]string{}
+	if in.Director != nil {
+		elegidos["director"] = strings.TrimSpace(in.Director.Nombre)
+	}
+	if in.DirectorDepartamento != nil {
+		elegidos["jefe de departamento"] = strings.TrimSpace(in.DirectorDepartamento.Nombre)
+	}
+	pendientes := false
+	for _, n := range elegidos {
+		pendientes = pendientes || n != ""
+	}
+	if !pendientes {
+		return nil
+	}
+	lista, err := a.Docentes.List(ctx, amb.ID, false)
+	if err != nil {
+		return err
+	}
+	validos := make(map[string]bool, len(lista)*2)
+	for _, d := range lista {
+		validos[docentes.Etiqueta(d)] = true
+	}
+	for campo, nombre := range elegidos {
+		if nombre != "" && !validos[nombre] {
+			return fmt.Errorf("%w: el %s debe ser un docente de esta escuela; elígelo de la lista", content.ErrEsquema, campo)
+		}
+	}
+	return nil
 }

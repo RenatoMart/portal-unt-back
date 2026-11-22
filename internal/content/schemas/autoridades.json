@@ -8,7 +8,8 @@
    "properties": {
     "nombre": {
      "type": "string",
-     "title": "Nombre"
+     "title": "Nombre",
+     "x-fuente": "docentes"
     },
     "cargo": {
      "type": "string",
@@ -51,7 +52,8 @@
    "properties": {
     "nombre": {
      "type": "string",
-     "title": "Nombre"
+     "title": "Nombre",
+     "x-fuente": "docentes"
     },
     "cargo": {
      "type": "string",

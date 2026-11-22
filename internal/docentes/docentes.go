@@ -261,3 +261,8 @@ func (s *Store) quien(ctx context.Context, id int64) string {
 	}
 	return *n
 }
+
+// Etiqueta es el nombre con que se muestra al docente en las autoridades: «grado nombre».
+func Etiqueta(d Docente) string {
+	return strings.TrimSpace(strings.TrimSpace(d.Grado) + " " + strings.TrimSpace(d.Nombre))
+}
