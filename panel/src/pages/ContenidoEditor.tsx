@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Download, Eye, EyeOff, History, Save } from 'lucide-react';
-import { api, comoConflicto, type Definicion, type DocContenido, type TipoAmbito, type VersionInfo } from '../lib/api';
+import { api, comoConflicto, type Definicion, type Docente, type DocContenido, type TipoAmbito, type VersionInfo } from '../lib/api';
 import { useSesion } from '../lib/sesion';
 import { useSitio } from '../lib/sitio';
 import { fusionProfunda } from '../lib/fusion';
@@ -11,7 +11,7 @@ import BarraSecciones from '../components/BarraSecciones';
 import SelectorAmbito from '../components/SelectorAmbito';
 import { AvisoCambioAjeno, Colaboradores, ModalConflicto, combinar } from '../components/Colaboracion';
 import { useSala } from '../lib/useSala';
-import { SchemaForm } from '../components/SchemaForm';
+import { FuentesContext, SchemaForm } from '../components/SchemaForm';
 import VistaPrevia from '../components/VistaPrevia';
 import { TarjetaBuscador } from '../components/TarjetaBuscador';
 import { Boton, EsqueletoBloques, ErrorCaja, Insignia, Modal, Tarjeta, useAviso, useCarga, useConfirmar } from '../components/ui';
@@ -42,6 +42,12 @@ export default function ContenidoEditor() {
   const defs = useCarga(() => api.get<Definicion[]>('/contenido/esquemas'), [], '/contenido/esquemas');
   const def = defs.datos?.find((d) => d.clave === clave);
   const doc = useCarga(() => (base ? api.get<DocContenido>(base) : Promise.resolve(null)), [base], base || undefined);
+
+  // Los campos «x-fuente» (director, jefe de departamento) se eligen de la plana docente de la escuela.
+  const quiereDocentes = tipo === 'escuela' && !!ambito && clave === 'autoridades';
+  const claveDocentes = quiereDocentes ? `/escuelas/${ambito!.id}/docentes` : undefined;
+  const plana = useCarga(() => (claveDocentes ? api.get<Docente[]>(claveDocentes) : Promise.resolve(null)), [claveDocentes], claveDocentes);
+  const fuentes = useMemo(() => ({ docentes: plana.datos ?? undefined }), [plana.datos]);
 
   const [borrador, setBorrador] = useState<unknown>({});
   const [original, setOriginal] = useState('{}');
@@ -249,7 +255,7 @@ export default function ContenidoEditor() {
                 )}
                 {Object.keys(propiedadesDelNivel).length === 0
                   ? <p className="rounded-lg bg-gray-50 px-3 py-4 text-sm text-gray-600">Esta página no tiene campos para este nivel. {tipo !== 'escuela' && 'Vuelve a la escuela para editar su contenido.'}</p>
-                  : <SchemaForm schema={schemaForm} valor={borrador} onChange={setBorrador} />}
+                  : <FuentesContext.Provider value={fuentes}><SchemaForm schema={schemaForm} valor={borrador} onChange={setBorrador} /></FuentesContext.Provider>}
             </>
           </Tarjeta>
 
@@ -262,9 +268,10 @@ export default function ContenidoEditor() {
 
         {previa && (
           <div className="order-first min-w-0 space-y-4 xl:sticky xl:top-20 xl:order-none xl:self-start">
-            <VistaPrevia paginas={paginasVista} ruta={rutaP} borradores={efectivo === null ? [] : [{ clave, datos: efectivo }]}
-              nota={`${info.donde} ${tipo !== 'escuela' ? `Editas el nivel «${nombres[tipo]}»: se ve cómo queda en esta escuela.` : ''}`.trim()} />
-            {clave === 'seo' && <TarjetaBuscador titulo={ef.title} descripcion={ef.description} url={`${hostDe(sitio)} › inicio`} />}
+            {clave === 'seo'
+              ? <TarjetaBuscador titulo={ef.title} descripcion={ef.description} url={`${hostDe(sitio)} › inicio`} />
+              : <VistaPrevia paginas={paginasVista} ruta={rutaP} borradores={efectivo === null ? [] : [{ clave, datos: efectivo }]}
+                  nota={`${info.donde} ${tipo !== 'escuela' ? `Editas el nivel «${nombres[tipo]}»: se ve cómo queda en esta escuela.` : ''}`.trim()} />}
           </div>
         )}
       </div>

@@ -86,8 +86,12 @@ export interface JsonSchema {
   required?: string[];
   additionalProperties?: JsonSchema | boolean;
   'x-ui'?: string;
+  /** El valor sale de una lista que ya existe en el sistema (hoy: «docentes»). */
+  'x-fuente'?: string;
   format?: string;
 }
+/** Cómo se muestra a un docente en las autoridades: «grado nombre» (igual que en el servidor). */
+export const etiquetaDocente = (d: Pick<Docente, 'grado' | 'nombre'>) => `${d.grado ?? ''} ${d.nombre}`.trim();
 export interface DocContenido { clave: string; datos: unknown; version: number; actualizadoEn?: string }
 export interface ResumenContenido { clave: string; version: number; actualizadoEn: string }
 export interface VersionInfo { version: number; autorId: number | null; fecha: string }
