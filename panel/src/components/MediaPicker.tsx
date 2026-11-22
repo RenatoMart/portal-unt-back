@@ -9,7 +9,7 @@ const esImagen = (m: MediaItem) => m.mime.startsWith('image/');
 export const tamanoLegible = (b: number) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
 /** Biblioteca de archivos por ámbito. Con `onElegir` funciona como selector; sin él, como gestor. */
-export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => void; aceptar?: 'imagen' | 'todo' }) {
+export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => void; aceptar?: 'imagen' | 'documento' | 'todo' }) {
   const { ambitos } = useSesion();
   const aviso = useAviso();
   const confirmar = useConfirmar();
@@ -28,7 +28,7 @@ export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => 
     setSubiendo(true);
     try {
       for (const f of Array.from(archivos)) {
-        const m = await api.subir<MediaItem>(`/ambitos/${ambito.tipo}/${ambito.id}/media`, f);
+        const m = await api.subir<MediaItem>(`/ambitos/${ambito.tipo}/${ambito.id}/media?tipo=${aceptar === 'documento' || (aceptar !== 'imagen' && f.type === 'application/pdf') ? 'documento' : 'imagen'}`, f);
         aviso('ok', `Subido: ${m.nombreOriginal}`);
       }
       recargar();
@@ -51,19 +51,19 @@ export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => 
     }
   };
 
-  const lista = (datos ?? []).filter((m) => aceptar !== 'imagen' || esImagen(m));
+  const lista = (datos ?? []).filter((m) => aceptar === 'imagen' ? esImagen(m) : aceptar === 'documento' ? !esImagen(m) : true);
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1"><SelectorAmbito tipo={ambito?.tipo ?? tipo} onCambiar={setTipo} /></div>
         <div>
-          <input ref={entrada} type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,application/pdf" onChange={(e) => subir(e.target.files)} />
+          <input ref={entrada} type="file" multiple hidden accept={aceptar === 'documento' ? 'application/pdf' : aceptar === 'imagen' ? 'image/jpeg,image/png,image/webp,image/gif,image/svg+xml' : 'image/jpeg,image/png,image/webp,image/gif,image/svg+xml,application/pdf'} onChange={(e) => subir(e.target.files)} />
           <Boton onClick={() => entrada.current?.click()} disabled={subiendo || !ambito}>
             <Upload className="h-4 w-4" /> {subiendo ? 'Subiendo…' : 'Subir archivo'}
           </Boton>
         </div>
       </div>
-      {ambito && <p className="mb-3 text-xs text-gray-500">Archivos de: {ambito.nombre}. Máximo 10 MB (JPG, PNG, WebP, GIF, SVG o PDF).</p>}
+      {ambito && <p className="mb-3 text-xs text-gray-500">Archivos de: {ambito.nombre}. Máximo 10 MB ({aceptar === 'documento' ? 'solo PDF' : aceptar === 'imagen' ? 'JPG, PNG, WebP, GIF o SVG' : 'imágenes JPG, PNG, WebP, GIF o SVG, y PDF'}).</p>}
       {error && <ErrorCaja mensaje={error} />}
       {cargando ? <Cargando /> : lista.length === 0 ? (
         <p className="py-10 text-center text-sm text-gray-500">No hay archivos en este ámbito todavía.</p>
@@ -95,7 +95,7 @@ export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => 
 }
 
 /** Campo de URL con vista previa y botón para elegir/subir desde la biblioteca. */
-export function CampoArchivo({ valor, onChange, etiqueta }: { valor: string; onChange: (v: string | undefined) => void; etiqueta: string }) {
+export function CampoArchivo({ valor, onChange, etiqueta, aceptar = 'imagen' }: { valor: string; onChange: (v: string | undefined) => void; etiqueta: string; aceptar?: 'imagen' | 'documento' }) {
   const [abierto, setAbierto] = useState(false);
   const imagen = /\.(png|jpe?g|webp|gif|svg)$/i.test(valor);
   return (
@@ -110,7 +110,7 @@ export function CampoArchivo({ valor, onChange, etiqueta }: { valor: string; onC
       </div>
       {abierto && (
         <Modal titulo={`Elegir archivo · ${etiqueta}`} onCerrar={() => setAbierto(false)} ancho="max-w-4xl">
-          <Biblioteca onElegir={(u) => { onChange(u); setAbierto(false); }} />
+          <Biblioteca aceptar={aceptar} onElegir={(u) => { onChange(u); setAbierto(false); }} />
         </Modal>
       )}
     </div>

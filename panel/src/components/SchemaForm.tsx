@@ -68,7 +68,7 @@ export function SchemaForm({ schema, valor, onChange, etiqueta, nivel = 0 }: Pro
   const etiquetaEl = <span className="mb-1.5 block text-[13px] font-semibold text-graphite">{titulo}</span>;
 
   if (schema['x-ui'] === 'media') {
-    return <div>{etiquetaEl}<CampoArchivo etiqueta={titulo} valor={typeof valor === 'string' ? valor : ''} onChange={onChange} /></div>;
+    return <div>{etiquetaEl}<CampoArchivo aceptar={/pdf/i.test(titulo) ? 'documento' : 'imagen'} etiqueta={titulo} valor={typeof valor === 'string' ? valor : ''} onChange={onChange} /></div>;
   }
   if (schema.type === 'boolean') {
     return (
