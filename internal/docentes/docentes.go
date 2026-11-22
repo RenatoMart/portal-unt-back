@@ -8,6 +8,8 @@ import (
 
 	"portal-unt-back/internal/tenant"
 
+	"portal-unt-back/internal/platform/validar"
+
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -44,6 +46,27 @@ func (d *Docente) Normalizar() error {
 	}
 	if !d.EsInvestigador {
 		d.CategoriaRenacyt = nil
+	}
+	for _, c := range []struct {
+		nombre, valor string
+		max           int
+	}{{"nombre", d.Nombre, 160}, {"grado", d.Grado, 160}, {"departamento", d.Departamento, 160}, {"curso principal", d.CursoPrincipal, 200}} {
+		if err := validar.Largo(c.nombre, c.valor, c.max); err != nil {
+			return err
+		}
+	}
+	if len(d.Especialidades) > 30 {
+		return errors.New("máximo 30 especialidades")
+	}
+	for _, e := range d.Especialidades {
+		if err := validar.Largo("especialidad", e, 120); err != nil {
+			return err
+		}
+	}
+	if d.FotoURL != nil {
+		if err := validar.URL("foto", *d.FotoURL, false); err != nil {
+			return err
+		}
 	}
 	esp := make([]string, 0, len(d.Especialidades))
 	for _, e := range d.Especialidades {

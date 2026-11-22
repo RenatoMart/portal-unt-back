@@ -10,6 +10,8 @@ import (
 	"sort"
 	"strings"
 
+	"portal-unt-back/internal/platform/validar"
+
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
@@ -93,6 +95,12 @@ func (r *Registry) Validar(clave string, datos []byte) error {
 	}
 	if err := d.compilado.Validate(valor); err != nil {
 		return fmt.Errorf("%w: %s", ErrEsquema, limpiarMensaje(err.Error()))
+	}
+	var generico any
+	if err := json.Unmarshal(datos, &generico); err == nil {
+		if err := validar.Contenido(generico); err != nil {
+			return fmt.Errorf("%w: %s", ErrEsquema, err.Error())
+		}
 	}
 	return nil
 }

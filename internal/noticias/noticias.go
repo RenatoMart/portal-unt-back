@@ -10,6 +10,8 @@ import (
 
 	"portal-unt-back/internal/tenant"
 
+	"portal-unt-back/internal/platform/validar"
+
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -35,6 +37,22 @@ func (n *Noticia) Normalizar() error {
 	n.Titulo = strings.TrimSpace(n.Titulo)
 	if n.Titulo == "" {
 		return errors.New("el título es obligatorio")
+	}
+	for _, c := range []struct {
+		nombre, valor string
+		max           int
+	}{{"título", n.Titulo, 200}, {"resumen", n.Resumen, 600}, {"contenido", n.Contenido, 50000}, {"categoría", n.Categoria, 60}} {
+		if err := validar.Largo(c.nombre, c.valor, c.max); err != nil {
+			return err
+		}
+	}
+	if err := validar.URL("enlace", n.Enlace, false); err != nil {
+		return err
+	}
+	if n.ImagenURL != nil {
+		if err := validar.URL("imagen", *n.ImagenURL, false); err != nil {
+			return err
+		}
 	}
 	if n.Color == "" {
 		n.Color = "primary"
