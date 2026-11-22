@@ -54,6 +54,7 @@ export default function App() {
           <Route path="/docentes" element={<DocentesLista />} />
           <Route path="/docentes/:id" element={<DocenteEditor />} />
           <Route path="/noticias" element={<NoticiasLista />} />
+          <Route path="/noticias/nueva" element={<Navigate to="/noticias/nuevo" replace />} />
           <Route path="/noticias/:id" element={<NoticiaEditor />} />
           <Route path="/plan" element={<PlanesLista />} />
           <Route path="/plan/:id" element={<PlanDetalle />} />

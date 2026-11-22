@@ -32,6 +32,10 @@ export function Boton({
 export const claseInput =
   'w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-gray-400 transition-colors hover:border-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15';
 
+/** Botón de icono: 44 px en pantallas táctiles, 36 px en escritorio. */
+export const claseIcono =
+  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-200 hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent sm:h-9 sm:w-9';
+
 export function Campo({ etiqueta, ayuda, children, className = '' }: { etiqueta: string; ayuda?: string; children: ReactNode; className?: string }) {
   return (
     <label className={`block ${className}`}>

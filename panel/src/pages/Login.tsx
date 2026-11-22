@@ -68,17 +68,17 @@ export default function Login() {
           <div className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm sm:p-9">
             <h2 className="font-display text-[1.75rem] font-bold leading-tight text-primary">Iniciar sesión</h2>
             <p className="mt-1.5 text-sm text-gray-600">Usa la cuenta de tu escuela para continuar.</p>
-            <form onSubmit={enviar} autoComplete="off" className="mt-7 space-y-5">
+            <form onSubmit={enviar} className="mt-7 space-y-5">
               <Campo etiqueta="Correo">
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400" aria-hidden="true" />
-                  <input type="email" name="portal-correo" required autoComplete="off" readOnly onFocus={(e) => e.currentTarget.removeAttribute('readonly')} value={correo} onChange={(e) => setCorreo(e.target.value)} placeholder="nombre@unitru.edu.pe" className={`${claseInput} !py-3 pl-11`} />
+                  <input type="email" name="portal-correo" required autoComplete="username" value={correo} onChange={(e) => setCorreo(e.target.value)} placeholder="nombre@unitru.edu.pe" className={`${claseInput} !py-3 pl-11`} />
                 </div>
               </Campo>
               <Campo etiqueta="Contraseña">
                 <div className="relative">
                   <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400" aria-hidden="true" />
-                  <input type={ver ? 'text' : 'password'} name="portal-clave" required autoComplete="new-password" readOnly onFocus={(e) => e.currentTarget.removeAttribute('readonly')} value={clave} onChange={(e) => setClave(e.target.value)} className={`${claseInput} !py-3 pl-11 pr-12 tracking-wider`} />
+                  <input type={ver ? 'text' : 'password'} name="portal-clave" required autoComplete="current-password" value={clave} onChange={(e) => setClave(e.target.value)} className={`${claseInput} !py-3 pl-11 pr-12 tracking-wider`} />
                   <button type="button" onClick={() => setVer(!ver)} aria-label={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'} className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-primary focus-visible:ring-2 focus-visible:ring-gold">
                     {ver ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
                   </button>

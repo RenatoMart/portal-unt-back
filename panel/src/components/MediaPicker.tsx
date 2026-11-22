@@ -3,7 +3,7 @@ import { FileText, ImageIcon, Trash2, Upload } from 'lucide-react';
 import { api, type MediaItem, type TipoAmbito } from '../lib/api';
 import SelectorAmbito from './SelectorAmbito';
 import { useSesion } from '../lib/sesion';
-import { Boton, Cargando, ErrorCaja, Modal, useAviso, useCarga, useConfirmar } from './ui';
+import { Boton, Cargando, claseIcono, ErrorCaja, Modal, useAviso, useCarga, useConfirmar } from './ui';
 
 const esImagen = (m: MediaItem) => m.mime.startsWith('image/');
 export const tamanoLegible = (b: number) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
@@ -80,10 +80,10 @@ export function Biblioteca({ onElegir, aceptar }: { onElegir?: (url: string) => 
                   <div className="text-[11px] text-gray-500">{tamanoLegible(m.tamano)}{m.ancho ? ` · ${m.ancho}×${m.alto}` : ''}</div>
                 </div>
               </button>
-              <div className="flex justify-between border-t border-gray-100 px-2 py-1">
-                <a href={m.url} target="_blank" rel="noreferrer" className="text-[11px] font-semibold text-primary hover:underline">Abrir</a>
-                <button type="button" aria-label={`Eliminar ${m.nombreOriginal}`} onClick={() => eliminar(m)} className="text-gray-400 hover:text-danger">
-                  <Trash2 className="h-3.5 w-3.5" />
+              <div className="flex items-center justify-between border-t border-gray-100 px-1">
+                <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-primary hover:underline sm:min-h-9">Abrir</a>
+                <button type="button" aria-label={`Eliminar ${m.nombreOriginal}`} onClick={() => eliminar(m)} className={`${claseIcono} hover:!bg-danger/10 hover:!text-danger`}>
+                  <Trash2 className="h-4 w-4" />
                 </button>
               </div>
             </li>

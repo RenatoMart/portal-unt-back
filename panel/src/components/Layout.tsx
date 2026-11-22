@@ -70,10 +70,10 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="m-3 flex items-center gap-3 rounded-xl bg-white/10 p-3">
       <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold text-sm font-bold text-ink">{iniciales}</span>
       <div className="min-w-0 flex-1 leading-tight">
-        <div className="truncate text-sm font-semibold text-white">{usuario?.nombre}</div>
+        <div className="truncate text-sm font-semibold text-white" title={usuario?.nombre}>{usuario?.nombre}</div>
         <div className="truncate text-xs text-white/65">{nombreRol}</div>
       </div>
-      <button type="button" onClick={salir} aria-label="Cerrar sesión" title="Cerrar sesión" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white/70 transition-colors hover:bg-white/15 hover:text-white"><LogOut className="h-4 w-4" /></button>
+      <button type="button" onClick={salir} aria-label="Cerrar sesión" title="Cerrar sesión" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-white/70 transition-colors hover:bg-white/15 hover:text-white"><LogOut className="h-4 w-4" /></button>
     </div>
   );
 

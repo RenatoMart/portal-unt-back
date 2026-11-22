@@ -49,6 +49,7 @@ export default function NoticiaEditor() {
   const [guardando, setGuardando] = useState(false);
   const [fallo, setFallo] = useState(false);
   const [intento, setIntento] = useState(0);
+  const [verFaltan, setVerFaltan] = useState(false);
   const [inicial, setInicial] = useState<string | null>(null);
   const [ajeno, setAjeno] = useState<{ por: string; version: number } | null>(null);
   const [conflicto, setConflicto] = useState<{ por: string; actual: Record<string, unknown> } | null>(null);
@@ -104,11 +105,11 @@ export default function NoticiaEditor() {
   // Qué falta para que la noticia quede completa (no bloquea: solo orienta).
   const faltan = useMemo(() => {
     const f: { t: string; id: string }[] = [];
-    if (texto('titulo').trim().length < 8) f.push({ t: 'un titular', id: 'n-titular' });
-    if (!texto('resumen').trim()) f.push({ t: 'el resumen', id: 'n-titular' });
-    if (!texto('imagen')) f.push({ t: 'la imagen de portada', id: 'n-portada' });
-    if (texto('contenido').trim().length < 80) f.push({ t: 'el texto', id: 'n-texto' });
-    if (!texto('categoria').trim()) f.push({ t: 'la categoría', id: 'n-clasif' });
+    if (texto('titulo').trim().length < 8) f.push({ t: 'Titular', id: 'n-titular' });
+    if (!texto('resumen').trim()) f.push({ t: 'Resumen', id: 'n-titular' });
+    if (!texto('imagen')) f.push({ t: 'Imagen de portada', id: 'n-portada' });
+    if (texto('contenido').trim().length < 80) f.push({ t: 'Texto de la noticia', id: 'n-texto' });
+    if (!texto('categoria').trim()) f.push({ t: 'Categoría', id: 'n-clasif' });
     return f;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);
@@ -297,12 +298,29 @@ export default function NoticiaEditor() {
                 className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors ${publicada === o.v ? 'bg-white text-primary shadow-sm' : 'text-gray-600 hover:text-ink'}`}>{o.t}</button>
             ))}
           </div>
-          <p className="min-w-0 flex-1 text-sm" aria-live="polite">
+          <div className="relative min-w-0 flex-1 text-sm" aria-live="polite" onKeyDown={(e) => { if (e.key === 'Escape') setVerFaltan(false); }}>
             {faltan.length === 0
-              ? <span className="inline-flex items-center gap-1.5 text-graphite"><CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" /> Todo listo{publicada ? ': se verá en el sitio al guardar' : ''}</span>
-              : <span className="inline-flex items-start gap-1.5 text-graphite"><AlertCircle className="h-4 w-4 text-gold-deep" aria-hidden="true" /> <span>Falta: {faltan.map((x, i) => <span key={x.t}>{i > 0 && ', '}<button type="button" onClick={() => document.getElementById(x.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="font-semibold text-primary underline-offset-2 hover:underline">{x.t}</button></span>)}</span></span>}
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
+              ? <span className="inline-flex items-center gap-1.5 text-graphite"><CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" /> Todo listo{publicada ? ': se verá en el sitio al guardar' : ''}</span>
+              : (
+                <>
+                  <button type="button" onClick={() => setVerFaltan(!verFaltan)} aria-expanded={verFaltan} className="inline-flex items-center gap-1.5 rounded-lg px-1 py-1 font-semibold text-graphite hover:bg-gray-50">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" /> {faltan.length === 1 ? 'Falta 1 dato' : `Faltan ${faltan.length} datos`}
+                    <ChevronDown className={`h-4 w-4 transition-transform ${verFaltan ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                  {verFaltan && (
+                    <ul className="absolute bottom-full left-0 z-20 mb-2 w-64 space-y-0.5 rounded-xl border border-gray-200 bg-white p-2 shadow-lg">
+                      {faltan.map((x) => (
+                        <li key={x.t}>
+                          <button type="button" onClick={() => { setVerFaltan(false); document.getElementById(x.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}
+                            className="flex min-h-11 w-full items-center rounded-lg px-3 text-left font-semibold text-primary hover:bg-gray-50">{x.t}</button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              )}
+          </div>
+          <div className="flex items-center gap-2">
             {!nuevo && <Boton variante="fantasma" onClick={eliminar}><Trash2 className="h-4 w-4" /> Eliminar</Boton>}
             <Boton variante="secundario" onClick={cancelar}><X className="h-4 w-4" /> No guardar</Boton>
             <Boton onClick={() => guardar()} cargando={guardando} disabled={!texto('titulo').trim()}><Save className="h-4 w-4" /> {publicada ? 'Publicar' : 'Guardar borrador'}</Boton>
