@@ -205,7 +205,9 @@ func (a *API) fallo(w http.ResponseWriter, err error) {
 		httpx.Error(w, http.StatusUnprocessableEntity, err.Error())
 	case errors.Is(err, media.ErrTamano):
 		httpx.Error(w, http.StatusRequestEntityTooLarge, err.Error())
-	case errors.Is(err, media.ErrTipo):
+	case errors.Is(err, media.ErrVacio), errors.Is(err, media.ErrContenido):
+		httpx.Error(w, http.StatusBadRequest, err.Error())
+	case errors.Is(err, media.ErrTipo), errors.Is(err, media.ErrPDFActivo):
 		httpx.Error(w, http.StatusUnsupportedMediaType, err.Error())
 	case errors.As(err, &pg) && pg.Code == "23505":
 		httpx.Error(w, http.StatusConflict, "ya existe un registro con esos datos")

@@ -183,7 +183,11 @@ func (g *ingestor) url(ctx context.Context, amb tenant.Ambito, valor string) (st
 		log.Printf("seed: archivo no encontrado %q (se deja vacío)", rel)
 		return "", err
 	}
-	m, err := g.media.Guardar(ctx, amb, filepath.Base(rel), datos, nil)
+	tipo := media.TipoImagen
+	if strings.EqualFold(filepath.Ext(rel), ".pdf") {
+		tipo = media.TipoDocumento
+	}
+	m, err := g.media.Guardar(ctx, amb, filepath.Base(rel), tipo, datos, nil)
 	if err != nil {
 		return "", fmt.Errorf("asset %s: %w", rel, err)
 	}

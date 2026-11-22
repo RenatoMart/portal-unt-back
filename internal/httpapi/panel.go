@@ -10,6 +10,7 @@ import (
 
 	"portal-unt-back/internal/contacto"
 	"portal-unt-back/internal/docentes"
+	"portal-unt-back/internal/media"
 	"portal-unt-back/internal/noticias"
 	"portal-unt-back/internal/plan"
 	"portal-unt-back/internal/platform/httpx"
@@ -227,7 +228,7 @@ func (a *API) mediaSubir(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	uid := usuarioDe(r).ID
-	m, err := a.Media.Guardar(r.Context(), amb, cab.Filename, datos, &uid)
+	m, err := a.Media.Guardar(r.Context(), amb, cab.Filename, tipoSubida(r), datos, &uid)
 	if err != nil {
 		a.fallo(w, err)
 		return
@@ -735,4 +736,12 @@ func (a *API) consultaActualizar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.JSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+// tipoSubida: «documento» (solo PDF) o «imagen» (por defecto; nunca PDF).
+func tipoSubida(r *http.Request) string {
+	if r.URL.Query().Get("tipo") == media.TipoDocumento {
+		return media.TipoDocumento
+	}
+	return media.TipoImagen
 }
