@@ -34,8 +34,9 @@ type VersionInfo struct {
 type Service struct {
 	DB  *pgxpool.Pool
 	Reg *Registry
-	// OnChange se invoca tras cada escritura (invalida cachés del perfil público).
-	OnChange func()
+	// OnChange se invoca tras cada escritura con el ámbito que cambió (invalida el perfil público de las
+	// escuelas que dependen de él).
+	OnChange func(tenant.Ambito)
 }
 
 func (s *Service) Get(ctx context.Context, a tenant.Ambito, clave string) (*Doc, error) {
@@ -95,7 +96,7 @@ func (s *Service) Put(ctx context.Context, a tenant.Ambito, clave string, datos 
 	if err := tx.Commit(ctx); err != nil {
 		return nil, err
 	}
-	s.changed()
+	s.changed(a)
 	return &d, nil
 }
 
@@ -222,9 +223,9 @@ func (s *Service) Fusionado(ctx context.Context, cadena []tenant.Ambito) (map[st
 	return out, nil
 }
 
-func (s *Service) changed() {
+func (s *Service) changed(a tenant.Ambito) {
 	if s.OnChange != nil {
-		s.OnChange()
+		s.OnChange(a)
 	}
 }
 

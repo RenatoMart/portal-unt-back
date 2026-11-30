@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -26,6 +27,9 @@ type Config struct {
 	SeedOnStart   bool
 	// Carpeta con copias de los archivos subidos que acompañan a la imagen; al arrancar se reponen los que falten.
 	UploadsIniciales string
+	// Carpeta de las copias en disco del perfil público (PERFIL_CACHE_DIR). Por defecto, «perfiles» junto a
+	// UPLOAD_DIR (en Railway: /data/perfiles, dentro del volumen). "off" la desactiva.
+	PerfilCacheDir string
 
 	// Seguridad
 	CookieSecure   bool          // la cookie de sesión solo viaja por HTTPS (en http://localhost los navegadores lo permiten)
@@ -52,6 +56,7 @@ func Load() (Config, error) {
 		SeedFile:         env("SEED_FILE", "./seed/informatica.json"),
 		SeedOnStart:      env("SEED_ON_START", "true") == "true",
 		UploadsIniciales: env("UPLOADS_SEED_DIR", "./seed/uploads"),
+		PerfilCacheDir:   os.Getenv("PERFIL_CACHE_DIR"),
 		CookieSecure:     env("COOKIE_SECURE", "true") != "false",
 		ConfiarProxy:     env("TRUST_PROXY", "false") == "true",
 		HSTS:             env("HSTS", "false") == "true",
@@ -82,6 +87,12 @@ func Load() (Config, error) {
 	}
 	if !identificador.MatchString(c.DBSchema) {
 		return c, fmt.Errorf("DB_SCHEMA inválido: %q", c.DBSchema)
+	}
+	switch c.PerfilCacheDir {
+	case "":
+		c.PerfilCacheDir = filepath.Join(filepath.Dir(filepath.Clean(c.UploadDir)), "perfiles")
+	case "off":
+		c.PerfilCacheDir = ""
 	}
 	return c, nil
 }

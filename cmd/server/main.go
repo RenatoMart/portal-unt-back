@@ -79,8 +79,14 @@ func run() error {
 	notStore := &noticias.Store{DB: pool}
 	planStore := &plan.Store{DB: pool}
 	mediaStore := &media.Store{DB: pool, Dir: cfg.UploadDir}
-	builder := &perfil.Builder{Tenant: tenantStore, Content: contentSvc, Docentes: docStore, Noticias: notStore, Plan: planStore}
-	contentSvc.OnChange = builder.Invalidar
+	builder := &perfil.Builder{Tenant: tenantStore, Content: contentSvc, Docentes: docStore, Noticias: notStore, Plan: planStore, Dir: cfg.PerfilCacheDir}
+	contentSvc.OnChange = builder.InvalidarAmbito //call back
+	// Copias del perfil guardadas en disco: se sirven al instante tras un reinicio y se rearman por detrás.
+	if n, err := builder.CargarCopias(); err != nil {
+		log.Printf("no se pudieron leer las copias del perfil: %v", err)
+	} else if n > 0 {
+		log.Printf("copias del perfil cargadas: %d", n)
+	}
 	authStore := &auth.Store{DB: pool}
 	go auth.Precalentar()
 
@@ -106,7 +112,7 @@ func run() error {
 		log.Printf("usuario administrador creado: %s", cfg.AdminEmail)
 	}
 
-	go func() { // precalienta la caché para que la primera visita sea inmediata
+	go func() { // precalienta la caché para que la primera visita sea inmediata (hasta 4 escuelas a la vez)
 		rows, err := pool.Query(ctx, `SELECT slug FROM escuela WHERE activa`)
 		if err != nil {
 			return
@@ -119,11 +125,7 @@ func run() error {
 			}
 		}
 		rows.Close()
-		for _, s := range slugs {
-			if _, err := builder.Obtener(ctx, s); err != nil {
-				log.Printf("precalentar %s: %v", s, err)
-			}
-		}
+		builder.Precalentar(ctx, slugs, 4)
 	}()
 
 	api := httpapi.New(httpapi.API{

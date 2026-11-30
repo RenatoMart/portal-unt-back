@@ -223,9 +223,21 @@ func (a *API) fallo(w http.ResponseWriter, err error) {
 	}
 }
 
+// invalidar descarta todos los perfiles públicos (cambios de jerarquía).
 func (a *API) invalidar() {
 	a.Perfil.Invalidar()
 	a.publicas.Clear()
+}
+
+// invalidarAmbito descarta solo los perfiles que dependen de ese ámbito (una escuela, las escuelas de una
+// facultad o todas si es la universidad). La caché de noticias públicas es pequeña y se vacía entera.
+func (a *API) invalidarAmbito(amb tenant.Ambito) {
+	a.Perfil.InvalidarAmbito(amb)
+	a.publicas.Clear()
+}
+
+func (a *API) invalidarEscuela(id int64) {
+	a.invalidarAmbito(tenant.Ambito{Tipo: tenant.Escuela, ID: id})
 }
 
 // respuestaCacheada es una respuesta GET del panel guardada en memoria.

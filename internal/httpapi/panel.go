@@ -157,7 +157,7 @@ func (a *API) contenidoPut(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarAmbito(amb)
 	a.avisarCambio(r, "contenido:"+amb.Tipo+":"+strconv.FormatInt(amb.ID, 10)+":"+r.PathValue("clave"), d.Version, "guardado")
 	httpx.JSON(w, http.StatusOK, d)
 }
@@ -193,7 +193,7 @@ func (a *API) contenidoRevertir(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarAmbito(amb)
 	a.avisarCambio(r, "contenido:"+amb.Tipo+":"+strconv.FormatInt(amb.ID, 10)+":"+r.PathValue("clave"), d.Version, "guardado")
 	httpx.JSON(w, http.StatusOK, d)
 }
@@ -298,7 +298,7 @@ func (a *API) docentesCrear(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(d.EscuelaID)
 	a.avisarLista(r, d.EscuelaID, "docentes")
 	httpx.JSON(w, http.StatusCreated, d)
 }
@@ -344,7 +344,7 @@ func (a *API) docenteActualizar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(d.EscuelaID)
 	a.avisarCambio(r, "docente:"+strconv.FormatInt(d.ID, 10), d.Version, "guardado")
 	a.avisarLista(r, d.EscuelaID, "docentes")
 	httpx.JSON(w, http.StatusOK, d)
@@ -359,7 +359,7 @@ func (a *API) docenteEliminar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(d.EscuelaID)
 	a.avisarCambio(r, "docente:"+strconv.FormatInt(d.ID, 10), 0, "eliminado")
 	a.avisarLista(r, d.EscuelaID, "docentes")
 	w.WriteHeader(http.StatusNoContent)
@@ -401,7 +401,7 @@ func (a *API) noticiasCrear(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(n.EscuelaID)
 	a.avisarLista(r, n.EscuelaID, "noticias")
 	httpx.JSON(w, http.StatusCreated, n)
 }
@@ -446,7 +446,7 @@ func (a *API) noticiaActualizar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(n.EscuelaID)
 	a.avisarCambio(r, "noticia:"+strconv.FormatInt(n.ID, 10), n.Version, "guardado")
 	a.avisarLista(r, n.EscuelaID, "noticias")
 	httpx.JSON(w, http.StatusOK, n)
@@ -461,7 +461,7 @@ func (a *API) noticiaEliminar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(n.EscuelaID)
 	a.avisarCambio(r, "noticia:"+strconv.FormatInt(n.ID, 10), 0, "eliminado")
 	a.avisarLista(r, n.EscuelaID, "noticias")
 	w.WriteHeader(http.StatusNoContent)
@@ -535,7 +535,7 @@ func (a *API) planActualizar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(actual.EscuelaID)
 	httpx.JSON(w, http.StatusOK, p)
 }
 
@@ -564,7 +564,7 @@ func (a *API) planVigente(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(p.EscuelaID)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -600,7 +600,7 @@ func (a *API) cursosCrear(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(p.EscuelaID)
 	httpx.JSON(w, http.StatusCreated, c)
 }
 
@@ -618,31 +618,32 @@ func (a *API) cursosImportar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(p.EscuelaID)
 	httpx.JSON(w, http.StatusOK, map[string]any{"importados": len(items)})
 }
 
-func (a *API) cursoCargado(w http.ResponseWriter, r *http.Request) (*plan.Curso, bool) {
+// cursoCargado carga el curso, comprueba el permiso sobre su escuela y devuelve el id de esa escuela.
+func (a *API) cursoCargado(w http.ResponseWriter, r *http.Request) (*plan.Curso, int64, bool) {
 	id, ok := httpx.PathInt(r, "id")
 	if !ok {
 		httpx.Error(w, http.StatusBadRequest, "id inválido")
-		return nil, false
+		return nil, 0, false
 	}
 	c, err := a.Plan.GetCurso(r.Context(), id)
 	if err != nil {
 		a.fallo(w, err)
-		return nil, false
+		return nil, 0, false
 	}
 	p, err := a.Plan.GetPlan(r.Context(), c.PlanID)
 	if err != nil {
 		a.fallo(w, err)
-		return nil, false
+		return nil, 0, false
 	}
-	return c, a.permitirEscuela(w, r, p.EscuelaID)
+	return c, p.EscuelaID, a.permitirEscuela(w, r, p.EscuelaID)
 }
 
 func (a *API) cursoActualizar(w http.ResponseWriter, r *http.Request) {
-	actual, ok := a.cursoCargado(w, r)
+	actual, escuelaID, ok := a.cursoCargado(w, r)
 	if !ok {
 		return
 	}
@@ -660,12 +661,12 @@ func (a *API) cursoActualizar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(escuelaID)
 	httpx.JSON(w, http.StatusOK, c)
 }
 
 func (a *API) cursoEliminar(w http.ResponseWriter, r *http.Request) {
-	c, ok := a.cursoCargado(w, r)
+	c, escuelaID, ok := a.cursoCargado(w, r)
 	if !ok {
 		return
 	}
@@ -673,12 +674,12 @@ func (a *API) cursoEliminar(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(escuelaID)
 	w.WriteHeader(http.StatusNoContent)
 }
 
 func (a *API) cursoPrerrequisitos(w http.ResponseWriter, r *http.Request) {
-	c, ok := a.cursoCargado(w, r)
+	c, escuelaID, ok := a.cursoCargado(w, r)
 	if !ok {
 		return
 	}
@@ -693,7 +694,7 @@ func (a *API) cursoPrerrequisitos(w http.ResponseWriter, r *http.Request) {
 		a.fallo(w, err)
 		return
 	}
-	a.invalidar()
+	a.invalidarEscuela(escuelaID)
 	httpx.JSON(w, http.StatusOK, map[string]any{"requisitos": in.Requisitos})
 }
 
