@@ -14,6 +14,7 @@ El disco de Railway se borra en cada despliegue. Sin volumen se pierden las imá
 
 El contenedor arranca, entrega `/data` al usuario sin privilegios `app` y sigue como él (nunca corre como root).
 Si el volumen está vacío, repone solo los archivos iniciales de `seed/uploads/` (logos, portada, PDF).
+En el mismo volumen se guardan las copias del perfil público (`/data/perfiles`): al despertar, el sitio recibe su perfil al instante aunque la base todavía esté despertando.
 
 ## 3. Variables (Service → Variables)
 | Variable | Valor |
